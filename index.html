@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jessie BLOG. · 星屿邮局</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="is-home">
+  <!-- 首页顶部拍立得信笺 Hero -->
+  <section class="hero-stationery" id="hero-stationery">
+    <div class="hero-grid" id="hero-grid"></div>
+  </section>
+  <div class="paper-stack-edge" aria-hidden="true"></div>
+
+  <!-- 信札票根网格 -->
+  <main class="feed-section" id="feed-section">
+    <div class="section-header">
+      <div class="section-watermark" aria-hidden="true">信札</div>
+      <div class="subtitle-row">
+        <h2 class="section-label">LETTERS &amp; SIGNALS</h2>
+        <a href="./archive.html" class="view-all-btn">
+          <span>VIEW ALL</span>
+          <span style="opacity:0.4">|</span>
+          <span>往期通讯</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="category-banner-slot"></div>
+    <div class="ticket-grid" id="ticket-grid"></div>
+  </main>
+
+  <script type="module">
+    import { SITE_CONFIG, getCategoryById } from "./data.js";
+    import { loadPosts } from "./posts-loader.js";
+    import { mountChrome } from "./layout.js";
+
+    const params = new URLSearchParams(window.location.search);
+    const activeCatId = params.get("category");
+    const activeCategory = activeCatId ? SITE_CONFIG.categories.find((c) => c.id === activeCatId) : null;
+
+    document.title = activeCategory
+      ? `${activeCategory.name} · ${SITE_CONFIG.siteTitle}`
+      : SITE_CONFIG.siteTitle;
+
+    const POSTS = await loadPosts();
+    mountChrome({ activePage: activeCategory ? "category" : "home", posts: POSTS });
+
+    // 1. 渲染 Hero 最新一篇信札（拍立得 + FRESH INK 印章 + 拆封阅览）
+    const featured = POSTS[0];
+    const heroGrid = document.getElementById("hero-grid");
+    if (featured) {
+      heroGrid.innerHTML = `
+        <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="polaroid-card" aria-label="阅读最新信札：${featured.title}">
+          <div class="polaroid-frame">
+            <img src="${featured.cover}" alt="${featured.title}" />
+          </div>
+        </a>
+        <div class="hero-meta-col">
+          <div class="postal-sticker">
+            <span class="sticker-lines" aria-hidden="true"></span>
+            <span>FRESH INK</span>
+            <span class="sticker-sep">|</span>
+            <span>墨迹未干</span>
+          </div>
+          <div class="dispatch-meta">
+            <span>DATE: ${featured.date}</span>
+            <span class="sep">|</span>
+            <span>DISPATCH NO.${featured.dispatchNo}</span>
+          </div>
+          <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="hero-post-title">${featured.title}</a>
+          <p class="hero-post-excerpt">${featured.subtitle}</p>
+          <div class="hero-cta-wrap">
+            <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="parcel-read-btn">
+              <span>✂</span>
+              <span>拆封阅览</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. 渲染分类过滤提示与票根网格
+    const bannerSlot = document.getElementById("category-banner-slot");
+    const isFreshLaunch = !activeCategory && POSTS.length === 1;
+    let feedPosts = isFreshLaunch ? POSTS : POSTS.slice(1);
+
+    if (activeCategory) {
+      feedPosts = POSTS.filter((p) => p.category === activeCategory.id);
+      bannerSlot.innerHTML = `
+        <div class="category-filter-bar">
+          <div>
+            <span class="dropdown-dot" style="background:${activeCategory.color}"></span>
+            <strong>当前频段：${activeCategory.name} (${activeCategory.en})</strong>
+            <span style="color:var(--text-muted);margin-left:10px;">${activeCategory.desc}</span>
+          </div>
+          <a href="./index.html" class="category-filter-clear">查看全部信札</a>
+        </div>
+      `;
+    }
+
+    const ticketGrid = document.getElementById("ticket-grid");
+    if (feedPosts.length === 0) {
+      ticketGrid.innerHTML = `
+        <div class="empty-category-box">
+          <h3>「${activeCategory ? activeCategory.name : "星屿邮局"}」静候第一封来信</h3>
+          <p>在 posts/ 文件夹新增一篇 .md 文件即可自动展示。</p>
+          <a href="./index.html" class="view-all-btn">返回全部信札</a>
+        </div>
+      `;
+    } else {
+      const cardsHtml = feedPosts.map((post, idx) => {
+        const cat = getCategoryById(post.category);
+        const themeColor = post.accentColor || cat.color;
+        return `
+          <a
+            href="./post.html?slug=${encodeURIComponent(post.slug)}"
+            class="ticket-card"
+            style="--card-theme-color:${themeColor};animation-delay:${idx * 0.06}s;"
+          >
+            <div class="ticket-image-zone">
+              <img src="${post.cover}" alt="${post.title}" loading="lazy" />
+            </div>
+            <div class="ticket-divider" aria-hidden="true"></div>
+            <div class="ticket-content">
+              <span class="postcard-ribbon">${cat.name}</span>
+              <h3 class="ticket-title">${post.title}</h3>
+              <p class="ticket-excerpt">${post.subtitle}</p>
+              <span class="word-count-stamp">${post.wordCount} WORDS</span>
+              <div class="postcard-stripe" aria-hidden="true"></div>
+            </div>
+          </a>
+        `;
+      }).join("");
+
+      const placeholderHtml = isFreshLaunch ? `
+        <div class="ticket-placeholder" aria-label="下一封信札正在撰稿中">
+          <span class="placeholder-stamp">DISPATCH NO.002 · 正在撰稿中</span>
+          <h3 class="placeholder-title">Agent 学习笔记 · 今晚起笔</h3>
+          <p class="placeholder-desc">在 posts/ 目录下新建任意 .md 笔记并提交，此占位票根将自动隐藏并展示你的新信札。</p>
+          <span class="placeholder-meta">NEXT SIGNAL · COMING SOON</span>
+        </div>
+      ` : "";
+
+      ticketGrid.innerHTML = cardsHtml + placeholderHtml;
+    }
+
+    if (activeCategory) {
+      setTimeout(() => {
+        document.getElementById("feed-section").scrollIntoView({ behavior: "smooth" });
+      }, 80);
+    }
+  </script>
+</body>
+</html>

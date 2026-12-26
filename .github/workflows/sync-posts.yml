@@ -1,0 +1,43 @@
+name: Sync Markdown Posts Index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "posts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate posts/index.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dir = path.join(process.cwd(), "posts");
+            const files = fs.existsSync(dir)
+              ? fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort()
+              : [];
+            fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(files, null, 2) + "\n");
+            console.log("Synced posts/index.json:", files);
+          '
+
+      - name: Commit updated posts/index.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet posts/index.json; then
+            git add posts/index.json
+            git commit -m "chore: auto-sync posts/index.json [skip ci]"
+            git push
+          else
+            echo "posts/index.json already up to date."
+          fi

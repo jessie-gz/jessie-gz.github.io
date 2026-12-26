@@ -1,4 +1,4 @@
-name: Deploy VitePress Blog to GitHub Pages
+name: Deploy Jessie BLOG to GitHub Pages
 
 on:
   push:
@@ -20,23 +20,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+
+      - name: Ensure fresh posts/index.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dir = path.join(process.cwd(), "posts");
+            const files = fs.existsSync(dir)
+              ? fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort()
+              : [];
+            fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(files, null, 2) + "\n");
+            console.log("Prepared posts/index.json:", files);
+          '
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Install dependencies
-        run: npm ci
-      - name: Build with VitePress
-        run: npm run docs:build
-      - name: Upload artifact
+
+      - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/.vitepress/dist
+          path: .
 
   deploy:
     environment:

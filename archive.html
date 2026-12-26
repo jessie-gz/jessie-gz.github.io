@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>往期归档 · Jessie BLOG.</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="archive-shell">
+    <header class="page-watermark-header">
+      <div class="page-watermark-bg" aria-hidden="true">ARCHIVE</div>
+      <h1 class="page-watermark-title">往期</h1>
+    </header>
+
+    <section class="telegraph-wrap" id="telegraph-wrap"></section>
+  </main>
+
+  <script type="module">
+    import { SITE_CONFIG, formatPostmarkDate } from "./data.js";
+    import { loadPosts } from "./posts-loader.js";
+    import { mountChrome } from "./layout.js";
+
+    document.title = `往期归档 · ${SITE_CONFIG.siteTitle}`;
+    const POSTS = await loadPosts();
+    mountChrome({ activePage: "archive", posts: POSTS });
+
+    // 按年份分组（降序）
+    const byYear = new Map();
+    POSTS.forEach((p) => {
+      const y = p.date.slice(0, 4);
+      if (!byYear.has(y)) byYear.set(y, []);
+      byYear.get(y).push(p);
+    });
+
+    const totalPadded = String(POSTS.length).padStart(3, "0");
+    const wrap = document.getElementById("telegraph-wrap");
+
+    let groupsHtml = "";
+    byYear.forEach((posts, year) => {
+      groupsHtml += `
+        <div class="year-group">
+          <div class="year-stamp">${year}</div>
+          ${posts.map((post) => {
+            const d = formatPostmarkDate(post.date);
+            return `
+              <a href="./post.html?slug=${encodeURIComponent(post.slug)}" class="archive-entry">
+                <span class="archive-node" aria-hidden="true"></span>
+                <div>
+                  <h2 class="archive-entry-title">${post.title}</h2>
+                  <p class="archive-entry-excerpt">${post.subtitle}</p>
+                </div>
+                <div class="postmark-stamp" aria-label="发布日期 ${post.date}">
+                  <span class="postmark-date">${d.stampTop}</span>
+                  <span class="postmark-sub">ISSUED</span>
+                </div>
+              </a>
+            `;
+          }).join("")}
+        </div>
+      `;
+    });
+
+    wrap.innerHTML = `
+      <div class="telegraph-line" aria-hidden="true"></div>
+      <div class="signal-header">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span>「 深空子空间通讯已广播 <span class="signal-count">${totalPadded}</span> 次讯号 」</span>
+      </div>
+      ${groupsHtml}
+    `;
+  </script>
+</body>
+</html>

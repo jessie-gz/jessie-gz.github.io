@@ -3,7 +3,9 @@
    Faithful implementation of the warm-paper postal stationery aesthetic
    ========================================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Niconne&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&family=ZCOOL+XiaoWei&display=swap");
+@import url("https://fonts.loli.net/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Niconne&display=swap");
+@import url("https://fontsapi.zeoseven.com/256/main/result.css");
+@import url("https://fontsapi.zeoseven.com/309/main/result.css");
 
 :root {
   --bg-color: #f2efe9;
@@ -23,12 +25,12 @@
   --watermark: #e6e3dd;
 
   --text-main: #111111;
-  --text-secondary: #666666;
-  --text-muted: #888888;
+  --text-secondary: #585858;
+  --text-muted: #787670;
 
-  --font-base: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
-  --font-display: "Cormorant Garamond", "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --font-serif: "Noto Serif SC", "ZCOOL XiaoWei", "Cormorant Garamond", "Songti SC", "STSong", Georgia, serif;
+  --font-base: "KingHwaOldSong", "Songti SC", "STSong", Georgia, serif;
+  --font-display: "Cinzel", "Huiwen-mincho", "Songti SC", Georgia, serif;
+  --font-serif: "Huiwen-mincho", "KingHwaOldSong", "Songti SC", Georgia, serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, Monaco, monospace;
   --font-cursive: "Niconne", "Snell Roundhand", "Brush Script MT", "Apple Chancery", cursive;
 
@@ -127,9 +129,9 @@ body.is-home .site-header {
 
 .brand-bold {
   font-family: var(--font-display);
-  font-size: 1.62rem;
+  font-size: 1.44rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.12em;
   color: var(--text-main);
 }
 
@@ -476,11 +478,11 @@ body.is-home .site-header {
 
 .hero-post-title {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.3vw, 2.75rem);
-  font-weight: 900;
-  line-height: 1.24;
+  font-size: clamp(2.05rem, 3.3vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.26;
   color: var(--text-main);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.04em;
   margin-bottom: 18px;
   transition: color 0.2s ease;
 }
@@ -721,8 +723,9 @@ body.is-home .site-header {
 
 .ticket-title {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
   line-height: 1.42;
   color: var(--text-main);
   margin-bottom: 10px;
@@ -933,11 +936,11 @@ body.is-home .site-header {
 
 .article-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3.4vw, 2.55rem);
-  font-weight: 900;
+  font-size: clamp(2rem, 3.5vw, 2.65rem);
+  font-weight: 400;
   line-height: 1.3;
   color: var(--text-main);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.05em;
   margin-bottom: 18px;
 }
 
@@ -974,8 +977,9 @@ body.is-home .site-header {
 
 .article-prose h2 {
   font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 900;
+  font-size: 1.68rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--text-main);
   margin: 46px 0 18px;
   scroll-margin-top: 108px;
@@ -1375,8 +1379,9 @@ body.is-home .site-header {
 
 .archive-entry-title {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 900;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--text-main);
   line-height: 1.35;
   margin-bottom: 5px;

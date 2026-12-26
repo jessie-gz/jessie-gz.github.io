@@ -79,17 +79,7 @@
     const grid = document.getElementById("friend-grid");
     grid.innerHTML = FRIENDS.map((f) => renderBoardingCard(f)).join("");
 
-    // 2. 渲染「交换友链 · 投递名片」+ Jessie 本站登机牌实时预览
-    const myPreviewCard = renderBoardingCard(
-      {
-        name: "Jessie BLOG.",
-        avatar: "./assets/avatar.jpg",
-        desc: MY_FRIEND_CARD.desc,
-        accentColor: "#142b42"
-      },
-      { isPreview: true }
-    );
-
+    // 2. 渲染「交换友链 · 投递名片」简洁信息卡片
     const exchangeBox = document.getElementById("friend-exchange-box");
     exchangeBox.innerHTML = `
       <div class="exchange-header">
@@ -104,17 +94,11 @@
         </button>
       </div>
 
-      <div class="exchange-split">
-        <div class="my-card-showcase">
-          <div class="showcase-label">MY BOARDING PASS · 本站名片预览</div>
-          ${myPreviewCard}
-        </div>
-        <div class="exchange-card-preview">
-          <div class="exchange-row"><span class="exchange-key">名称</span><span class="exchange-val">${MY_FRIEND_CARD.name}</span></div>
-          <div class="exchange-row"><span class="exchange-key">链接</span><span class="exchange-val">${MY_FRIEND_CARD.url}</span></div>
-          <div class="exchange-row"><span class="exchange-key">头像</span><span class="exchange-val">${MY_FRIEND_CARD.avatar}</span></div>
-          <div class="exchange-row"><span class="exchange-key">寄语</span><span class="exchange-val">${MY_FRIEND_CARD.desc}</span></div>
-        </div>
+      <div class="exchange-card-preview">
+        <div class="exchange-row"><span class="exchange-key">名称</span><span class="exchange-val">${MY_FRIEND_CARD.name}</span></div>
+        <div class="exchange-row"><span class="exchange-key">链接</span><span class="exchange-val">${MY_FRIEND_CARD.url}</span></div>
+        <div class="exchange-row"><span class="exchange-key">头像</span><span class="exchange-val">${MY_FRIEND_CARD.avatar}</span></div>
+        <div class="exchange-row"><span class="exchange-key">寄语</span><span class="exchange-val">${MY_FRIEND_CARD.desc}</span></div>
       </div>
     `;
 

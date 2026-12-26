@@ -53,10 +53,10 @@ export const SITE_CONFIG = {
   footerTagline: "END OF TRANSMISSION",
   copyright: "© 2026 Jessie BLOG. 星屿邮局",
   categories: [
-    { id: "agent", name: "Agent 笔记", en: "AGENT NOTES", color: "#142b42", desc: "AI Agent 核心原理、提示词工程、记忆与工具调用笔记" },
-    { id: "arch", name: "系统与实践", en: "SYSTEMS & LAB", color: "#2c6e6a", desc: "工作流编排、多智能体协同与动手实验复盘" },
-    { id: "paper", name: "论文精读", en: "PAPER READING", color: "#b56576", desc: "前沿论文拆解、关键方法提炼与复现思考" },
-    { id: "night", name: "夜行随笔", en: "NIGHT NOTES", color: "#8c7a6b", desc: "深夜复盘、开站手记与安静下来的思考" }
+    { id: "agent", name: "Agent 笔记", en: "AGENT NOTES", enWatermark: "AGENT", color: "#142b42", desc: "AI Agent 核心原理、提示词工程、记忆与工具调用笔记" },
+    { id: "arch", name: "系统与实践", en: "SYSTEMS & LAB", enWatermark: "SYSTEM", color: "#2c6e6a", desc: "工作流编排、多智能体协同与动手实验复盘" },
+    { id: "paper", name: "论文精读", en: "PAPER READING", enWatermark: "PAPERS", color: "#b56576", desc: "前沿论文拆解、关键方法提炼与复现思考" },
+    { id: "night", name: "夜行随笔", en: "NIGHT NOTES", enWatermark: "NIGHT", color: "#8c7a6b", desc: "深夜复盘、开站手记与安静下来的思考" }
   ],
   about: {
     title: "关于星屿邮局",

@@ -35,7 +35,7 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
         <div class="nav-dropdown-wrap" id="freq-dropdown">
           <button type="button" class="nav-item ${activePage === "category" ? "active" : ""}" aria-haspopup="true" aria-expanded="false">
             <span>频段</span>
-            <span class="dropdown-caret">▾</span>
+            <span class="dropdown-caret">⌄</span>
           </button>
           <div class="nav-dropdown-menu" role="menu">
             ${SITE_CONFIG.categories.map((cat) => `
@@ -46,9 +46,10 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
             `).join("")}
           </div>
         </div>
+        <a href="./guestbook.html" class="nav-item ${activePage === "guestbook" ? "active" : ""}">信箱</a>
+        <a href="./friends.html" class="nav-item ${activePage === "friends" ? "active" : ""}">星图</a>
         <a href="./archive.html" class="nav-item ${activePage === "archive" ? "active" : ""}">往期</a>
-        <a href="./friends.html" class="nav-item ${activePage === "friends" ? "active" : ""}">友链</a>
-        <a href="./about.html" class="nav-item ${activePage === "about" ? "active" : ""}">孤星</a>
+        <a href="./about.html" class="nav-item ${activePage === "about" ? "active" : ""}">关于</a>
       </nav>
 
       <div class="header-actions">
@@ -76,9 +77,10 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
   mobileDrawer.innerHTML = `
     <a href="./index.html">邮局 · 首页</a>
     ${SITE_CONFIG.categories.map((c) => `<a href="./index.html?category=${encodeURIComponent(c.id)}">频段 · ${c.name}</a>`).join("")}
-    <a href="./archive.html">往期 · 归档</a>
+    <a href="./guestbook.html">信箱 · 留言</a>
     <a href="./friends.html">星图 · 友链</a>
-    <a href="./about.html">孤星 · 关于</a>
+    <a href="./archive.html">往期 · 归档</a>
+    <a href="./about.html">关于 · 孤星</a>
   `;
 
   // 3. 全站即时搜索弹窗
@@ -99,18 +101,27 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
     </div>
   `;
 
-  // 4. 极简版权页脚（含真实 RSS SIGNAL 订阅链接）
+  // 4. 极简版权页脚（原版 END OF TRANSMISSION 分割线 + 左右布局 + 橙点 RSS SIGNAL）
   const footer = document.createElement("footer");
   footer.className = "site-footer";
   footer.innerHTML = `
-    <div class="footer-line">
-      <span>${SITE_CONFIG.footerTagline}</span>
-      <span class="footer-sep">·</span>
-      <span>${SITE_CONFIG.copyright}</span>
-      <span class="footer-sep">·</span>
-      <span>ALL RIGHTS RESERVED</span>
-      <span class="footer-sep">·</span>
-      <a href="./rss.xml" target="_blank" rel="noopener" class="footer-rss-link">RSS SIGNAL</a>
+    <div class="footer-inner">
+      <div class="footer-transmission">
+        <span class="footer-rule" aria-hidden="true"></span>
+        <span class="footer-tagline">${SITE_CONFIG.footerTagline}</span>
+        <span class="footer-rule" aria-hidden="true"></span>
+      </div>
+      <div class="footer-bottom-row">
+        <div class="footer-copy">
+          <span>${SITE_CONFIG.copyright}</span>
+          <span class="footer-sep">·</span>
+          <span>ALL RIGHTS RESERVED</span>
+        </div>
+        <a href="./rss.xml" target="_blank" rel="noopener" class="footer-rss-signal">
+          <span class="rss-dot" aria-hidden="true"></span>
+          <span>RSS SIGNAL</span>
+        </a>
+      </div>
     </div>
   `;
 

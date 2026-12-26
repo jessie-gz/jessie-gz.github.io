@@ -16,15 +16,15 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="is-home">
-  <!-- 首页顶部拍立得信笺 Hero -->
+  <!-- 首页顶部拍立得信笺 Hero（分类频段页自动隐藏） -->
   <section class="hero-stationery" id="hero-stationery">
     <div class="hero-grid" id="hero-grid"></div>
   </section>
-  <div class="paper-stack-edge" aria-hidden="true"></div>
+  <div class="paper-stack-edge" id="paper-stack-edge" aria-hidden="true"></div>
 
-  <!-- 信札票根网格 -->
+  <!-- 信札票根网格 / 分类频段独立视图 -->
   <main class="feed-section" id="feed-section">
-    <div class="section-header">
+    <div class="section-header" id="home-section-header">
       <div class="section-watermark" aria-hidden="true">信札</div>
       <div class="subtitle-row">
         <h2 class="section-label">LETTERS &amp; SIGNALS</h2>
@@ -38,6 +38,7 @@
 
     <div id="category-banner-slot"></div>
     <div class="ticket-grid" id="ticket-grid"></div>
+    <div id="radio-tuner-slot"></div>
   </main>
 
   <script type="module">
@@ -48,6 +49,16 @@
     const params = new URLSearchParams(window.location.search);
     const activeCatId = params.get("category");
     const activeCategory = activeCatId ? SITE_CONFIG.categories.find((c) => c.id === activeCatId) : null;
+    const requestedPage = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
+    const PAGE_SIZE = 6;
+
+    if (activeCategory) {
+      document.body.classList.remove("is-home");
+      document.body.classList.add("is-category");
+      document.getElementById("hero-stationery").style.display = "none";
+      document.getElementById("paper-stack-edge").style.display = "none";
+      document.getElementById("home-section-header").style.display = "none";
+    }
 
     document.title = activeCategory
       ? `${activeCategory.name} · ${SITE_CONFIG.siteTitle}`
@@ -56,70 +67,73 @@
     const POSTS = await loadPosts();
     mountChrome({ activePage: activeCategory ? "category" : "home", posts: POSTS });
 
-    // 1. 渲染 Hero 最新一篇信札（拍立得 + FRESH INK 印章 + 拆封阅览）
-    const featured = POSTS[0];
-    const heroGrid = document.getElementById("hero-grid");
-    if (featured) {
-      heroGrid.innerHTML = `
-        <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="polaroid-card" aria-label="阅读最新信札：${featured.title}">
-          <div class="polaroid-frame">
-            <img src="${featured.cover}" alt="${featured.title}" />
+    // 1. 仅首页渲染 Hero 最新一篇信札（拍立得 + FRESH INK 印章 + 拆封阅览）
+    if (!activeCategory) {
+      const featured = POSTS[0];
+      const heroGrid = document.getElementById("hero-grid");
+      if (featured) {
+        heroGrid.innerHTML = `
+          <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="polaroid-card" aria-label="阅读最新信札：${featured.title}">
+            <div class="polaroid-frame">
+              <img src="${featured.cover}" alt="${featured.title}" />
+            </div>
+          </a>
+          <div class="hero-meta-col">
+            <div class="postal-sticker">
+              <span class="sticker-lines" aria-hidden="true"></span>
+              <span>FRESH INK</span>
+              <span class="sticker-sep">|</span>
+              <span>墨迹未干</span>
+            </div>
+            <div class="dispatch-meta">
+              <span>DATE: ${featured.date}</span>
+              <span class="sep">|</span>
+              <span>DISPATCH NO.${featured.dispatchNo}</span>
+            </div>
+            <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="hero-post-title">${featured.title}</a>
+            <p class="hero-post-excerpt">${featured.subtitle}</p>
+            <div class="hero-cta-wrap">
+              <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="parcel-read-btn">
+                <span>✂</span>
+                <span>拆封阅览</span>
+              </a>
+            </div>
           </div>
-        </a>
-        <div class="hero-meta-col">
-          <div class="postal-sticker">
-            <span class="sticker-lines" aria-hidden="true"></span>
-            <span>FRESH INK</span>
-            <span class="sticker-sep">|</span>
-            <span>墨迹未干</span>
-          </div>
-          <div class="dispatch-meta">
-            <span>DATE: ${featured.date}</span>
-            <span class="sep">|</span>
-            <span>DISPATCH NO.${featured.dispatchNo}</span>
-          </div>
-          <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="hero-post-title">${featured.title}</a>
-          <p class="hero-post-excerpt">${featured.subtitle}</p>
-          <div class="hero-cta-wrap">
-            <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="parcel-read-btn">
-              <span>✂</span>
-              <span>拆封阅览</span>
-            </a>
-          </div>
-        </div>
-      `;
+        `;
+      }
     }
 
-    // 2. 渲染分类过滤提示与票根网格
+    // 2. 分类频段独立水印抬头 vs 首页票根网格
     const bannerSlot = document.getElementById("category-banner-slot");
     const isFreshLaunch = !activeCategory && POSTS.length === 1;
-    let feedPosts = isFreshLaunch ? POSTS : POSTS.slice(1);
+    let allFeedPosts = isFreshLaunch ? POSTS : POSTS.slice(1);
 
     if (activeCategory) {
-      feedPosts = POSTS.filter((p) => p.category === activeCategory.id);
+      allFeedPosts = POSTS.filter((p) => p.category === activeCategory.id);
+      const watermark = activeCategory.enWatermark || activeCategory.en.split(" ")[0];
       bannerSlot.innerHTML = `
-        <div class="category-filter-bar">
-          <div>
-            <span class="dropdown-dot" style="background:${activeCategory.color}"></span>
-            <strong>当前频段：${activeCategory.name} (${activeCategory.en})</strong>
-            <span style="color:var(--text-muted);margin-left:10px;">${activeCategory.desc}</span>
-          </div>
-          <a href="./index.html" class="category-filter-clear">查看全部信札</a>
-        </div>
+        <header class="page-watermark-header category-watermark-header">
+          <div class="page-watermark-bg" aria-hidden="true">${watermark}</div>
+          <h1 class="page-watermark-title">${activeCategory.name}</h1>
+        </header>
       `;
     }
 
+    const totalPages = Math.max(1, Math.ceil(allFeedPosts.length / PAGE_SIZE));
+    const currentPage = Math.min(requestedPage, totalPages);
+    const pagePosts = allFeedPosts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
     const ticketGrid = document.getElementById("ticket-grid");
-    if (feedPosts.length === 0) {
+    if (pagePosts.length === 0) {
       ticketGrid.innerHTML = `
         <div class="empty-category-box">
           <h3>「${activeCategory ? activeCategory.name : "星屿邮局"}」静候第一封来信</h3>
-          <p>在 posts/ 文件夹新增一篇 .md 文件即可自动展示。</p>
+          <p>在 posts/ 文件夹新增一篇 category 为 ${activeCategory ? activeCategory.id : "agent"} 的 .md 文件即可自动展示。</p>
           <a href="./index.html" class="view-all-btn">返回全部信札</a>
         </div>
       `;
     } else {
-      const cardsHtml = feedPosts.map((post, idx) => {
+      const cardsHtml = pagePosts.map((post, idx) => {
         const cat = getCategoryById(post.category);
         const themeColor = post.accentColor || cat.color;
         return `
@@ -143,7 +157,7 @@
         `;
       }).join("");
 
-      const placeholderHtml = isFreshLaunch ? `
+      const placeholderHtml = isFreshLaunch && currentPage === 1 ? `
         <div class="ticket-placeholder" aria-label="下一封信札正在撰稿中">
           <span class="placeholder-stamp">DISPATCH NO.002 · 正在撰稿中</span>
           <h3 class="placeholder-title">Agent 学习笔记 · 今晚起笔</h3>
@@ -155,11 +169,56 @@
       ticketGrid.innerHTML = cardsHtml + placeholderHtml;
     }
 
-    if (activeCategory) {
-      setTimeout(() => {
-        document.getElementById("feed-section").scrollIntoView({ behavior: "smooth" });
-      }, 80);
+    // 3. 复古收音机调频分页器（FREQ CH.01_ / 01）
+    const tunerSlot = document.getElementById("radio-tuner-slot");
+    function pageHref(p) {
+      const u = new URL("./index.html", window.location.href);
+      if (activeCategory) u.searchParams.set("category", activeCategory.id);
+      if (p > 1) u.searchParams.set("page", String(p));
+      return `${u.pathname}${u.search}`;
     }
+
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const tickPct = (idx) => (totalPages === 1 ? 50 : 18 + (idx / (totalPages - 1)) * 64);
+    const activePct = tickPct(currentPage - 1);
+
+    const ticksHtml = Array.from({ length: totalPages }, (_, i) => {
+      const left = tickPct(i);
+      return `<span class="tuner-tick" style="left:${left}%;"></span>`;
+    }).join("");
+
+    const numsHtml = Array.from({ length: totalPages }, (_, i) => {
+      const p = i + 1;
+      const isCur = p === currentPage;
+      return isCur
+        ? `<span class="tuner-page-num active">[ ${pad2(p)} ]</span>`
+        : `<a href="${pageHref(p)}" class="tuner-page-num">${pad2(p)}</a>`;
+    }).join("");
+
+    tunerSlot.innerHTML = `
+      <nav class="radio-tuner" aria-label="频段分页器">
+        <div class="tuner-badge">
+          <span class="tuner-freq-label">FREQ</span>
+          <span class="tuner-ch">CH.${pad2(currentPage)}<span class="tuner-cursor">_</span></span>
+          <span class="tuner-total">/ ${pad2(totalPages)}</span>
+        </div>
+        <div class="tuner-controls">
+          ${currentPage > 1
+            ? `<a href="${pageHref(currentPage - 1)}" class="tuner-arrow">&lt; PREV</a>`
+            : `<span class="tuner-arrow disabled">&lt; PREV</span>`}
+          <div class="tuner-track" aria-hidden="true">
+            ${ticksHtml}
+            <span class="tuner-needle" style="left:${activePct}%;"></span>
+          </div>
+          ${currentPage < totalPages
+            ? `<a href="${pageHref(currentPage + 1)}" class="tuner-arrow">NEXT &gt;</a>`
+            : `<span class="tuner-arrow disabled">NEXT &gt;</span>`}
+        </div>
+        <div class="tuner-pages">
+          ${numsHtml}
+        </div>
+      </nav>
+    `;
   </script>
 </body>
 </html>

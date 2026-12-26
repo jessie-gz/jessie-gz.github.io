@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>信箱 · Jessie BLOG.</title>
+  <meta name="description" content="星屿邮局信箱 — 给 Jessie 投递一封短笺、交流 AI Agent 笔记或申请交换友链。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="信箱 · Jessie BLOG." />
+  <meta property="og:description" content="星屿邮局信箱 · 欢迎投递来信与交换星图。" />
+  <meta property="og:image" content="https://jessie-gz.github.io/assets/bg-xingfeng.jpg" />
+  <link rel="alternate" type="application/rss+xml" title="Jessie BLOG. RSS" href="./rss.xml" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="archive-shell">
+    <header class="page-watermark-header">
+      <div class="page-watermark-bg" aria-hidden="true">MAILBOX</div>
+      <h1 class="page-watermark-title">信箱</h1>
+    </header>
+
+    <section class="about-sheet mailbox-sheet">
+      <span class="sheet-ribbon" style="top:42px;background:var(--theme-ink);">投递短笺</span>
+
+      <div class="mailbox-intro">
+        <h2>欢迎向星屿邮局投递来信</h2>
+        <p>无论是关于 AI Agent 学习笔记的讨论、发现的勘误，还是申请互换「星图」友链，都可以直接在这里写下一段短笺，通过 GitHub Issues 邮筒寄送给我。</p>
+      </div>
+
+      <div class="mailbox-composer">
+        <div class="composer-row">
+          <label for="mb-sender">落款 / 昵称</label>
+          <input type="text" id="mb-sender" placeholder="例如：路过的星海旅人" />
+        </div>
+        <div class="composer-row">
+          <label for="mb-topic">信件主题</label>
+          <input type="text" id="mb-topic" placeholder="例如：Agent 笔记交流 / 申请交换友链" />
+        </div>
+        <div class="composer-row">
+          <label for="mb-body">信纸正文</label>
+          <textarea id="mb-body" rows="4" placeholder="写下你想说的话，或附上你的站点名称、链接与简介..."></textarea>
+        </div>
+
+        <div class="composer-actions">
+          <a
+            id="mb-send-btn"
+            href="https://github.com/jessie-gz/jessie-gz.github.io/issues/new?title=%E4%BF%A1%E7%AE%B1%E6%9D%A5%E4%BF%A1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="parcel-read-btn"
+          >
+            <span>✉</span>
+            <span>封缄并通过 GitHub 寄出</span>
+          </a>
+          <a
+            href="https://github.com/jessie-gz/jessie-gz.github.io/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="view-all-btn"
+          >
+            查看全部历史来信 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { SITE_CONFIG } from "./data.js";
+    import { loadPosts } from "./posts-loader.js";
+    import { mountChrome } from "./layout.js";
+
+    document.title = `信箱 · ${SITE_CONFIG.siteTitle}`;
+    const POSTS = await loadPosts();
+    mountChrome({ activePage: "guestbook", posts: POSTS });
+
+    const senderEl = document.getElementById("mb-sender");
+    const topicEl = document.getElementById("mb-topic");
+    const bodyEl = document.getElementById("mb-body");
+    const sendBtn = document.getElementById("mb-send-btn");
+
+    function syncIssueHref() {
+      const sender = senderEl.value.trim();
+      const topic = topicEl.value.trim() || "信箱来信";
+      const msg = bodyEl.value.trim();
+      const title = sender ? `[信箱] ${topic} — From ${sender}` : `[信箱] ${topic}`;
+      const body = msg
+        ? `${msg}\n\n---\nFrom: ${sender || "匿名访客"} · via Jessie BLOG. 信箱`
+        : "你好 Jessie，想和你交流 / 交换友链：\n";
+      const url = `https://github.com/jessie-gz/jessie-gz.github.io/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      sendBtn.href = url;
+    }
+
+    [senderEl, topicEl, bodyEl].forEach((el) => el.addEventListener("input", syncIssueHref));
+    syncIssueHref();
+  </script>
+</body>
+</html>

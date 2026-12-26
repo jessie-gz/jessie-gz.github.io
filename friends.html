@@ -31,7 +31,7 @@
 
     <section class="bp-friend-grid" id="friend-grid" aria-label="友情链接星图"></section>
 
-    <section class="friend-exchange-box" id="friend-exchange-box" aria-label="交换友链"></section>
+    <section class="protocol-section" id="friend-exchange-box" aria-label="星图坐标录入协议"></section>
   </main>
 
   <script type="module">
@@ -47,20 +47,16 @@
     document.getElementById("friends-status-line").innerHTML =
       `已点亮 <strong class="highlight-blue">${FRIENDS.length}</strong> 颗星球坐标，并建立曲速通道`;
 
-    function renderBoardingCard(item, { isPreview = false } = {}) {
+    function renderBoardingCard(item) {
       const initial = (item.initial || item.name.slice(0, 1)).toUpperCase();
       const accent = item.accentColor || "#142b42";
-      const tag = isPreview ? "div" : "a";
-      const attrs = isPreview
-        ? `class="bp-ticket-card is-preview"`
-        : `href="${item.url}" target="_blank" rel="noopener noreferrer" class="bp-ticket-card"`;
 
       const avatarHtml = item.avatar
         ? `<img src="${item.avatar}" alt="${item.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="bp-avatar-fallback" style="display:none;background:${accent};">${initial}</span>`
         : `<span class="bp-avatar-fallback" style="background:${accent};">${initial}</span>`;
 
       return `
-        <${tag} ${attrs}>
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bp-ticket-card">
           <div class="bp-stub-left">
             <div class="bp-avatar-frame">${avatarHtml}</div>
           </div>
@@ -71,7 +67,7 @@
             <p class="bp-friend-desc">${item.desc}</p>
             <span class="bp-link-stamp" aria-hidden="true">LINK ESTABLISHED</span>
           </div>
-        </${tag}>
+        </a>
       `;
     }
 
@@ -79,35 +75,38 @@
     const grid = document.getElementById("friend-grid");
     grid.innerHTML = FRIENDS.map((f) => renderBoardingCard(f)).join("");
 
-    // 2. 渲染「交换友链 · 投递名片」简洁信息卡片
+    // 2. 渲染原版「星图坐标录入协议」+ 跳转信箱申请按钮
+    const cleanSiteUrl = MY_FRIEND_CARD.url.replace(/\/$/, "");
     const exchangeBox = document.getElementById("friend-exchange-box");
     exchangeBox.innerHTML = `
-      <div class="exchange-header">
-        <div>
-          <span class="exchange-stamp">EXCHANGE · 投递名片</span>
-          <h2 class="exchange-title">交换友链</h2>
-          <p class="exchange-sub">欢迎同样热爱写作、独立博客或 AI Agent 探索的朋友互换星图坐标。</p>
-        </div>
-        <button type="button" class="copy-card-btn" id="copy-my-card-btn">
-          <span>📋</span>
-          <span>一键复制本站信息</span>
-        </button>
+      <div class="protocol-divider" aria-hidden="true"></div>
+      <h2 class="protocol-title">星图坐标录入协议</h2>
+      <p class="protocol-subtitle">如需将您的站点坐标录入星图，请先在您的站点确立指向本站的链接：</p>
+
+      <div class="protocol-box">
+        <button type="button" class="protocol-copy-btn" id="copy-my-card-btn" title="复制本站坐标信息">复制</button>
+        <div class="protocol-row"><span class="protocol-key">呼号 (Name):</span><span class="protocol-val">${MY_FRIEND_CARD.name}</span></div>
+        <div class="protocol-row"><span class="protocol-key">频段 (Link):</span><span class="protocol-val">${cleanSiteUrl}</span></div>
+        <div class="protocol-row"><span class="protocol-key">特征 (Desc):</span><span class="protocol-val">${MY_FRIEND_CARD.desc}</span></div>
+        <div class="protocol-row"><span class="protocol-key">标识 (Icon):</span><span class="protocol-val">${MY_FRIEND_CARD.avatar}</span></div>
       </div>
 
-      <div class="exchange-card-preview">
-        <div class="exchange-row"><span class="exchange-key">名称</span><span class="exchange-val">${MY_FRIEND_CARD.name}</span></div>
-        <div class="exchange-row"><span class="exchange-key">链接</span><span class="exchange-val">${MY_FRIEND_CARD.url}</span></div>
-        <div class="exchange-row"><span class="exchange-key">头像</span><span class="exchange-val">${MY_FRIEND_CARD.avatar}</span></div>
-        <div class="exchange-row"><span class="exchange-key">寄语</span><span class="exchange-val">${MY_FRIEND_CARD.desc}</span></div>
+      <div class="protocol-note">
+        <p>确立后，请在下方信箱按相同格式留下您的信息</p>
+        <p>基站在确认接收到您的信号后，将建立回链，并在星图上为您点亮一个坐标</p>
+      </div>
+
+      <div class="protocol-cta-wrap">
+        <a href="./guestbook.html?apply=blogroll#echoes" class="protocol-cta-btn">星图坐标录入申请</a>
       </div>
     `;
 
     const copyBtn = document.getElementById("copy-my-card-btn");
     const cardPayload = [
-      `名称: ${MY_FRIEND_CARD.name}`,
-      `链接: ${MY_FRIEND_CARD.url}`,
-      `头像: ${MY_FRIEND_CARD.avatar}`,
-      `寄语: ${MY_FRIEND_CARD.desc}`
+      `呼号 (Name): ${MY_FRIEND_CARD.name}`,
+      `频段 (Link): ${cleanSiteUrl}`,
+      `特征 (Desc): ${MY_FRIEND_CARD.desc}`,
+      `标识 (Icon): ${MY_FRIEND_CARD.avatar}`
     ].join("\n");
 
     copyBtn.addEventListener("click", async () => {
@@ -124,14 +123,14 @@
           document.execCommand("copy");
           ta.remove();
         }
+        copyBtn.textContent = "已复制 ✓";
         copyBtn.classList.add("copied");
-        copyBtn.innerHTML = `<span>✓</span><span>已复制名片</span>`;
         setTimeout(() => {
+          copyBtn.textContent = "复制";
           copyBtn.classList.remove("copied");
-          copyBtn.innerHTML = `<span>📋</span><span>一键复制本站信息</span>`;
-        }, 2200);
+        }, 2000);
       } catch {
-        copyBtn.innerHTML = `<span>复制失败，请手动选取</span>`;
+        copyBtn.textContent = "复制失败";
       }
     });
   </script>

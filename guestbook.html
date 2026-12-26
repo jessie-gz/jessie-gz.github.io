@@ -51,44 +51,36 @@
       </div>
     </section>
 
-    <!-- 极简信纸留言投递卡 -->
-    <section class="guestbook-composer-card" aria-label="投递留言">
-      <div class="mailbox-composer">
-        <div class="composer-grid-2">
-          <div class="composer-row">
-            <label for="mb-sender">落款 / 昵称</label>
-            <input type="text" id="mb-sender" placeholder="例如：路过的星海旅人" />
-          </div>
-          <div class="composer-row">
-            <label for="mb-topic">电文主题</label>
-            <input type="text" id="mb-topic" placeholder="例如：Agent 笔记交流 / 申请交换星图" />
-          </div>
-        </div>
-        <div class="composer-row">
-          <label for="mb-body">子空间通讯正文</label>
-          <textarea id="mb-body" rows="4" placeholder="写下你想说的话，或附上你的站点名称、链接与寄语..."></textarea>
-        </div>
+    <div class="guestbook-divider" aria-hidden="true"></div>
 
-        <div class="composer-actions">
-          <a
-            id="mb-send-btn"
-            href="https://github.com/jessie-gz/jessie-gz.github.io/issues/new?title=%E4%BF%A1%E7%AE%B1%E6%9D%A5%E4%BF%A1"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="parcel-read-btn"
-          >
-            <span>✉</span>
-            <span>封缄并通过 GitHub 寄出</span>
-          </a>
-          <a
-            href="https://github.com/jessie-gz/jessie-gz.github.io/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="view-all-btn"
-          >
-            查看全部历史来信 ↗
-          </a>
+    <!-- 原版「回 波」朱红边框留言框 + 评论列表 -->
+    <section class="echoes-section" id="echoes" aria-label="回波留言区">
+      <h2 class="echoes-title">回 波</h2>
+
+      <form class="echo-form-box" id="echo-form" novalidate>
+        <div class="echo-inputs-row">
+          <input type="text" id="echo-nick" placeholder="昵称" required />
+          <input type="email" id="echo-email" placeholder="邮箱" />
+          <input type="url" id="echo-site" placeholder="网址" />
         </div>
+        <textarea
+          id="echo-content"
+          class="echo-textarea"
+          placeholder="请在此输入您的子空间回波（支持 Markdown）..."
+          required
+        ></textarea>
+        <div class="echo-toolbar">
+          <span class="md-badge" title="支持 Markdown 语法">M↓</span>
+          <div class="echo-toolbar-right">
+            <span class="echo-toast" id="echo-toast" aria-live="polite"></span>
+            <button type="submit" class="echo-submit-btn">发送回波</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="echoes-feed-wrap">
+        <div class="echoes-count-heading"><span id="echo-count">1</span> 条评论</div>
+        <div class="echoes-list" id="echoes-list"></div>
       </div>
     </section>
   </main>
@@ -102,25 +94,173 @@
     const POSTS = await loadPosts();
     mountChrome({ activePage: "guestbook", posts: POSTS });
 
-    const senderEl = document.getElementById("mb-sender");
-    const topicEl = document.getElementById("mb-topic");
-    const bodyEl = document.getElementById("mb-body");
-    const sendBtn = document.getElementById("mb-send-btn");
+    const STORAGE_KEY = "jessie_blog_echoes_v1";
+    const INAUGURAL_ECHO = {
+      id: "inaugural-jessie",
+      author: "Jessie",
+      isOwner: true,
+      avatar: "./assets/avatar.jpg",
+      site: "https://jessie-gz.github.io/",
+      date: "2026-12-26",
+      body: "星屿邮局公共子空间频道已开启，欢迎各位路过的旅人与朋友在此留下足迹或投递友链坐标。"
+    };
 
-    function syncIssueHref() {
-      const sender = senderEl.value.trim();
-      const topic = topicEl.value.trim() || "信箱来信";
-      const msg = bodyEl.value.trim();
-      const title = sender ? `[信箱] ${topic} — From ${sender}` : `[信箱] ${topic}`;
-      const body = msg
-        ? `${msg}\n\n---\nFrom: ${sender || "匿名访客"} · via Jessie BLOG. 信箱`
-        : "你好 Jessie，想和你交流 / 交换友链：\n";
-      const url = `https://github.com/jessie-gz/jessie-gz.github.io/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      sendBtn.href = url;
+    const nickEl = document.getElementById("echo-nick");
+    const emailEl = document.getElementById("echo-email");
+    const siteEl = document.getElementById("echo-site");
+    const contentEl = document.getElementById("echo-content");
+    const formEl = document.getElementById("echo-form");
+    const toastEl = document.getElementById("echo-toast");
+    const countEl = document.getElementById("echo-count");
+    const listEl = document.getElementById("echoes-list");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    [senderEl, topicEl, bodyEl].forEach((el) => el.addEventListener("input", syncIssueHref));
-    syncIssueHref();
+    function formatEchoBody(raw) {
+      return escapeHtml(raw)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br/>");
+    }
+
+    function loadLocalEchoes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalEchoes(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      } catch {
+        // ignore storage quota
+      }
+    }
+
+    let remoteEchoes = [];
+    let localEchoes = loadLocalEchoes();
+
+    function renderEchoes() {
+      const all = [...localEchoes, ...remoteEchoes, INAUGURAL_ECHO];
+      countEl.textContent = String(all.length);
+      listEl.innerHTML = all.map((e) => {
+        const initial = (e.author || "?").slice(0, 1).toUpperCase();
+        const nameHtml = e.site
+          ? `<a href="${escapeHtml(e.site)}" target="_blank" rel="noopener noreferrer" class="echo-author-link">${escapeHtml(e.author)}</a>`
+          : `<span class="echo-author-name">${escapeHtml(e.author)}</span>`;
+
+        return `
+          <article class="echo-item">
+            <div class="echo-avatar">
+              ${e.avatar
+                ? `<img src="${escapeHtml(e.avatar)}" alt="${escapeHtml(e.author)}" />`
+                : `<span>${escapeHtml(initial)}</span>`}
+            </div>
+            <div class="echo-main">
+              <div class="echo-meta">
+                ${nameHtml}
+                ${e.isOwner ? `<span class="echo-owner-badge">STATION MASTER</span>` : ""}
+                <span class="echo-date">${escapeHtml(e.date)}</span>
+              </div>
+              <div class="echo-body">${formatEchoBody(e.body)}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // 静默拉取 GitHub Issues (labels=echo) 的永久留言
+    async function fetchRemoteEchoes() {
+      try {
+        const repo = SITE_CONFIG.githubRepo || "jessie-gz/jessie-gz.github.io";
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3000);
+        const res = await fetch(`https://api.github.com/repos/${repo}/issues?labels=echo&state=open&per_page=30`, {
+          signal: controller.signal,
+          headers: { Accept: "application/vnd.github.v3+json" }
+        });
+        clearTimeout(timer);
+        if (!res.ok) return;
+        const issues = await res.json();
+        if (!Array.isArray(issues)) return;
+        remoteEchoes = issues
+          .filter((it) => !it.pull_request)
+          .map((it) => ({
+            id: `gh-${it.id}`,
+            author: it.user?.login || "访客",
+            avatar: it.user?.avatar_url || "",
+            site: it.user?.html_url || "",
+            date: (it.created_at || "").slice(0, 10),
+            body: it.body || it.title || ""
+          }));
+        renderEchoes();
+      } catch {
+        // 离线或限流时静默降级
+      }
+    }
+
+    renderEchoes();
+    fetchRemoteEchoes();
+
+    // 处理提交回波
+    formEl.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const author = nickEl.value.trim();
+      const body = contentEl.value.trim();
+      const site = siteEl.value.trim();
+      const email = emailEl.value.trim();
+
+      if (!author || !body) {
+        toastEl.innerHTML = `<span style="color:var(--theme-red);">请先填写「昵称」与「回波内容」</span>`;
+        return;
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const newEcho = {
+        id: `local-${Date.now()}`,
+        author,
+        site: site && /^https?:\/\//i.test(site) ? site : "",
+        date: today,
+        body
+      };
+
+      localEchoes = [newEcho, ...localEchoes];
+      saveLocalEchoes(localEchoes);
+      renderEchoes();
+      contentEl.value = "";
+
+      const repo = SITE_CONFIG.githubRepo || "jessie-gz/jessie-gz.github.io";
+      const issueTitle = `[回波] From ${author}`;
+      const issueBody = `${body}\n\n---\n- 昵称: ${author}${site ? `\n- 网址: ${site}` : ""}${email ? `\n- 邮箱: ${email}` : ""}`;
+      const ghUrl = `https://github.com/${repo}/issues/new?labels=echo&title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
+
+      toastEl.innerHTML = `已收到回波 ✓ · <a href="${ghUrl}" target="_blank" rel="noopener noreferrer" class="echo-gh-link">同步投递至 GitHub 永久存证 ↗</a>`;
+    });
+
+    // 深链整合：从星图点击「星图坐标录入申请」跳入时自动滚动并预填模板
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("apply") === "blogroll") {
+      contentEl.value = [
+        "【星图坐标录入申请】",
+        "呼号 (Name): ",
+        "频段 (Link): ",
+        "特征 (Desc): ",
+        "标识 (Icon): "
+      ].join("\n");
+      setTimeout(() => {
+        document.getElementById("echoes").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
   </script>
 </body>
 </html>

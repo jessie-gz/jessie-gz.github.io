@@ -48,6 +48,8 @@ export const SITE_CONFIG = {
   brandSubtitle: "星屿邮局",
   author: "Jessie",
   authorRole: "AI Agent 学习者 · 思考者 · 星屿邮局主理人",
+  motto: "我要当长发文艺b",
+  description: "我要当长发文艺b",
   siteTitle: "Jessie BLOG. · 星屿邮局",
   githubRepo: "jessie-gz/jessie-gz.github.io",
   footerTagline: "END OF TRANSMISSION",
@@ -193,7 +195,7 @@ export const MY_FRIEND_CARD = {
   name: "Jessie BLOG. · 星屿邮局",
   url: "https://jessie-gz.github.io/",
   avatar: "https://jessie-gz.github.io/assets/avatar.jpg",
-  desc: "星屿邮局 · Agent 学习笔记与夜行手记"
+  desc: "我要当长发文艺b"
 };
 
 export const FRIENDS = [

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星图 · 友链 | Jessie BLOG.</title>
-  <meta name="description" content="星屿邮局的星图友链，收藏散落在互联网深空里的同频博客与 AI Agent 学习站点。" />
+  <title>星图 · Jessie BLOG.</title>
+  <meta name="description" content="我要当长发文艺b — Jessie BLOG. · 星屿邮局星图友链。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="星图 · 友链 | Jessie BLOG." />
-  <meta property="og:description" content="星屿邮局的星图友链与名片交换。" />
+  <meta property="og:title" content="星图 · Jessie BLOG." />
+  <meta property="og:description" content="我要当长发文艺b" />
   <meta property="og:image" content="https://jessie-gz.github.io/assets/bg-xingfeng.jpg" />
   <link rel="alternate" type="application/rss+xml" title="Jessie BLOG. RSS" href="./rss.xml" />
   <link rel="icon" type="image/png" href="./favicon.png" />
@@ -15,16 +15,21 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
+<body class="star-body">
+  <!-- 复用星图方格纸 + 同心轨道背景 -->
+  <div class="star-bg-layer" aria-hidden="true">
+    <div class="tactical-grid"></div>
+  </div>
+
   <main class="archive-shell friends-shell">
     <header class="page-watermark-header">
-      <div class="page-watermark-bg" aria-hidden="true">LINKS</div>
-      <h1 class="page-watermark-title">星图 · 友链</h1>
+      <div class="page-watermark-bg" aria-hidden="true">BLOGROLL</div>
+      <h1 class="page-watermark-title">星图</h1>
     </header>
 
-    <p class="friends-intro">散落在互联网深空里的同频驿站与灵感来信。</p>
+    <p class="friends-status-line" id="friends-status-line"></p>
 
-    <section class="friend-grid" id="friend-grid" aria-label="友情链接列表"></section>
+    <section class="bp-friend-grid" id="friend-grid" aria-label="友情链接星图"></section>
 
     <section class="friend-exchange-box" id="friend-exchange-box" aria-label="交换友链"></section>
   </main>
@@ -34,51 +39,57 @@
     import { loadPosts } from "./posts-loader.js";
     import { mountChrome } from "./layout.js";
 
-    document.title = `星图 · 友链 | ${SITE_CONFIG.siteTitle}`;
+    document.title = `星图 · ${SITE_CONFIG.siteTitle}`;
     const POSTS = await loadPosts();
     mountChrome({ activePage: "friends", posts: POSTS });
 
-    // 1. 渲染友链名片网格
-    const grid = document.getElementById("friend-grid");
-    grid.innerHTML = FRIENDS.map((f, idx) => {
-      let domain = f.url;
-      try {
-        domain = new URL(f.url).hostname;
-      } catch {
-        // keep raw url
-      }
-      const initial = (f.initial || f.name.slice(0, 1)).toUpperCase();
-      const accent = f.accentColor || "#142b42";
+    // 状态计数行
+    document.getElementById("friends-status-line").innerHTML =
+      `已点亮 <strong class="highlight-blue">${FRIENDS.length}</strong> 颗星球坐标，并建立曲速通道`;
+
+    function renderBoardingCard(item, { isPreview = false } = {}) {
+      const initial = (item.initial || item.name.slice(0, 1)).toUpperCase();
+      const accent = item.accentColor || "#142b42";
+      const tag = isPreview ? "div" : "a";
+      const attrs = isPreview
+        ? `class="bp-ticket-card is-preview"`
+        : `href="${item.url}" target="_blank" rel="noopener noreferrer" class="bp-ticket-card"`;
+
+      const avatarHtml = item.avatar
+        ? `<img src="${item.avatar}" alt="${item.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="bp-avatar-fallback" style="display:none;background:${accent};">${initial}</span>`
+        : `<span class="bp-avatar-fallback" style="background:${accent};">${initial}</span>`;
 
       return `
-        <a
-          href="${f.url}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="friend-card"
-          style="--card-theme-color:${accent};animation-delay:${idx * 0.06}s;"
-        >
-          <div class="friend-card-top">
-            <div class="friend-avatar" style="background:${accent};">
-              ${f.avatar
-                ? `<img src="${f.avatar}" alt="${f.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="friend-avatar-fallback" style="display:none;">${initial}</span>`
-                : `<span class="friend-avatar-fallback">${initial}</span>`}
-            </div>
-            <div class="friend-info">
-              <div class="friend-name-row">
-                <h2 class="friend-name">${f.name}</h2>
-                ${f.badge ? `<span class="friend-badge">${f.badge}</span>` : ""}
-              </div>
-              <div class="friend-domain">${domain} ↗</div>
-            </div>
+        <${tag} ${attrs}>
+          <div class="bp-stub-left">
+            <div class="bp-avatar-frame">${avatarHtml}</div>
           </div>
-          <p class="friend-desc">${f.desc}</p>
-          <div class="postcard-stripe" aria-hidden="true"></div>
-        </a>
+          <div class="bp-stub-seam" aria-hidden="true"></div>
+          <div class="bp-stub-right">
+            <span class="bp-status-dot" aria-hidden="true"></span>
+            <h2 class="bp-friend-name">${item.name}</h2>
+            <p class="bp-friend-desc">${item.desc}</p>
+            <span class="bp-link-stamp" aria-hidden="true">LINK ESTABLISHED</span>
+          </div>
+        </${tag}>
       `;
-    }).join("");
+    }
 
-    // 2. 渲染「交换友链 · 投递名片」区块 + 一键复制
+    // 1. 渲染 3 列登机牌票根友链网格
+    const grid = document.getElementById("friend-grid");
+    grid.innerHTML = FRIENDS.map((f) => renderBoardingCard(f)).join("");
+
+    // 2. 渲染「交换友链 · 投递名片」+ Jessie 本站登机牌实时预览
+    const myPreviewCard = renderBoardingCard(
+      {
+        name: "Jessie BLOG.",
+        avatar: "./assets/avatar.jpg",
+        desc: MY_FRIEND_CARD.desc,
+        accentColor: "#142b42"
+      },
+      { isPreview: true }
+    );
+
     const exchangeBox = document.getElementById("friend-exchange-box");
     exchangeBox.innerHTML = `
       <div class="exchange-header">
@@ -92,11 +103,18 @@
           <span>一键复制本站信息</span>
         </button>
       </div>
-      <div class="exchange-card-preview">
-        <div class="exchange-row"><span class="exchange-key">名称</span><span class="exchange-val">${MY_FRIEND_CARD.name}</span></div>
-        <div class="exchange-row"><span class="exchange-key">链接</span><span class="exchange-val">${MY_FRIEND_CARD.url}</span></div>
-        <div class="exchange-row"><span class="exchange-key">头像</span><span class="exchange-val">${MY_FRIEND_CARD.avatar}</span></div>
-        <div class="exchange-row"><span class="exchange-key">简介</span><span class="exchange-val">${MY_FRIEND_CARD.desc}</span></div>
+
+      <div class="exchange-split">
+        <div class="my-card-showcase">
+          <div class="showcase-label">MY BOARDING PASS · 本站名片预览</div>
+          ${myPreviewCard}
+        </div>
+        <div class="exchange-card-preview">
+          <div class="exchange-row"><span class="exchange-key">名称</span><span class="exchange-val">${MY_FRIEND_CARD.name}</span></div>
+          <div class="exchange-row"><span class="exchange-key">链接</span><span class="exchange-val">${MY_FRIEND_CARD.url}</span></div>
+          <div class="exchange-row"><span class="exchange-key">头像</span><span class="exchange-val">${MY_FRIEND_CARD.avatar}</span></div>
+          <div class="exchange-row"><span class="exchange-key">寄语</span><span class="exchange-val">${MY_FRIEND_CARD.desc}</span></div>
+        </div>
       </div>
     `;
 
@@ -105,7 +123,7 @@
       `名称: ${MY_FRIEND_CARD.name}`,
       `链接: ${MY_FRIEND_CARD.url}`,
       `头像: ${MY_FRIEND_CARD.avatar}`,
-      `简介: ${MY_FRIEND_CARD.desc}`
+      `寄语: ${MY_FRIEND_CARD.desc}`
     ].join("\n");
 
     copyBtn.addEventListener("click", async () => {

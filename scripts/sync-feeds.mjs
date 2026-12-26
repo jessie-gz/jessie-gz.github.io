@@ -66,7 +66,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>Jessie BLOG. · 星屿邮局</title>
     <link>${SITE_URL}/</link>
-    <description>星屿邮局 · Agent 学习笔记与夜行手记</description>
+    <description>我要当长发文艺b</description>
     <language>zh-CN</language>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

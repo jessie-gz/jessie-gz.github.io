@@ -16,32 +16,57 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <main class="archive-shell">
+  <main class="archive-shell guestbook-shell">
     <header class="page-watermark-header">
-      <div class="page-watermark-bg" aria-hidden="true">MAILBOX</div>
+      <div class="page-watermark-bg" aria-hidden="true">GUESTBOOK</div>
       <h1 class="page-watermark-title">信箱</h1>
     </header>
 
-    <section class="about-sheet mailbox-sheet">
-      <span class="sheet-ribbon" style="top:28px;background:var(--theme-ink);">投递短笺</span>
-
-      <div class="mailbox-intro">
-        <h2>欢迎向星屿邮局投递来信</h2>
-        <p>无论是关于 AI Agent 学习笔记的讨论、发现的勘误，还是申请互换「星图」友链，都可以直接在这里写下一段短笺，通过 GitHub Issues 邮筒寄送给我。</p>
+    <!-- 居中子空间自动广播提示 -->
+    <section class="guestbook-broadcast" aria-label="子空间广播状态">
+      <div class="broadcast-tag">[ 自动广播 ] 公共子空间通讯频道已开启</div>
+      <h2 class="broadcast-heading">这里是 Jessie BLOG. · 星屿邮局，当前坐标通信正常</h2>
+      <div class="broadcast-terminal">
+        <p>&gt; 等待接入外部信号...</p>
+        <p>&gt; 无论是路过的短暂问候，还是跨越星海的长篇电文</p>
+        <p>&gt; 请在下方输入您的子空间通讯 <span class="tuner-cursor">_</span></p>
       </div>
+    </section>
 
+    <div class="guestbook-divider" aria-hidden="true"></div>
+
+    <!-- 星图雷达降落坐标区 -->
+    <section class="radar-section" aria-label="星图雷达阵列">
+      <div class="radar-label">来自星海的降落坐标 ...</div>
+      <div class="radar-panel">
+        <svg class="radar-bg-svg" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="400" cy="110" r="88" stroke="#142b42" stroke-opacity="0.06" stroke-dasharray="4 4" fill="none"/>
+          <circle cx="400" cy="110" r="165" stroke="#142b42" stroke-opacity="0.05" stroke-dasharray="6 6" fill="none"/>
+          <circle cx="400" cy="110" r="260" stroke="#142b42" stroke-opacity="0.04" fill="none"/>
+          <line x1="0" y1="110" x2="800" y2="110" stroke="#142b42" stroke-opacity="0.045"/>
+          <line x1="400" y1="0" x2="400" y2="220" stroke="#142b42" stroke-opacity="0.045"/>
+          <polygon points="0,0 440,220 0,220" fill="#142b42" fill-opacity="0.025"/>
+        </svg>
+        <span class="radar-status-text">[ 星图雷达阵列接入中... / 预留 Clustermap ]</span>
+      </div>
+    </section>
+
+    <!-- 极简信纸留言投递卡 -->
+    <section class="guestbook-composer-card" aria-label="投递留言">
       <div class="mailbox-composer">
-        <div class="composer-row">
-          <label for="mb-sender">落款 / 昵称</label>
-          <input type="text" id="mb-sender" placeholder="例如：路过的星海旅人" />
+        <div class="composer-grid-2">
+          <div class="composer-row">
+            <label for="mb-sender">落款 / 昵称</label>
+            <input type="text" id="mb-sender" placeholder="例如：路过的星海旅人" />
+          </div>
+          <div class="composer-row">
+            <label for="mb-topic">电文主题</label>
+            <input type="text" id="mb-topic" placeholder="例如：Agent 笔记交流 / 申请交换星图" />
+          </div>
         </div>
         <div class="composer-row">
-          <label for="mb-topic">信件主题</label>
-          <input type="text" id="mb-topic" placeholder="例如：Agent 笔记交流 / 申请交换友链" />
-        </div>
-        <div class="composer-row">
-          <label for="mb-body">信纸正文</label>
-          <textarea id="mb-body" rows="4" placeholder="写下你想说的话，或附上你的站点名称、链接与简介..."></textarea>
+          <label for="mb-body">子空间通讯正文</label>
+          <textarea id="mb-body" rows="4" placeholder="写下你想说的话，或附上你的站点名称、链接与寄语..."></textarea>
         </div>
 
         <div class="composer-actions">

@@ -128,14 +128,24 @@ export function mountChrome({ activePage = "home", posts = null, articleTitle = 
     </div>
   `;
 
-  // 5. 回到顶部邮戳按钮（滚动超过 320px 显示）
+  // 5. 圆形滚动百分比进度环 Back-to-Top 按钮（原版红环百分比 + 悬停切换 ↑）
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 20; // r=20 -> ~125.66
   const backToTop = document.createElement("button");
   backToTop.type = "button";
   backToTop.className = "back-to-top-btn";
   backToTop.id = "back-to-top-btn";
   backToTop.title = "回到顶部";
   backToTop.setAttribute("aria-label", "回到顶部");
-  backToTop.innerHTML = "↑";
+  backToTop.innerHTML = `
+    <svg class="btt-ring" viewBox="0 0 46 46" aria-hidden="true">
+      <circle class="btt-track" cx="23" cy="23" r="20"></circle>
+      <circle class="btt-progress" id="btt-progress-circle" cx="23" cy="23" r="20"
+        stroke-dasharray="${RING_CIRCUMFERENCE.toFixed(2)}"
+        stroke-dashoffset="${RING_CIRCUMFERENCE.toFixed(2)}"></circle>
+    </svg>
+    <span class="btt-pct" id="btt-pct-text">0%</span>
+    <span class="btt-arrow" aria-hidden="true">↑</span>
+  `;
 
   document.body.prepend(mobileDrawer);
   document.body.prepend(header);
@@ -168,7 +178,18 @@ export function mountChrome({ activePage = "home", posts = null, articleTitle = 
       }
     }
 
-    backToTop.classList.toggle("visible", y > 320);
+    const docScrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = docScrollable > 0 ? Math.min(1, Math.max(0, y / docScrollable)) : 0;
+    const pct = Math.round(ratio * 100);
+    const ringCircle = document.getElementById("btt-progress-circle");
+    const pctText = document.getElementById("btt-pct-text");
+    if (ringCircle) {
+      ringCircle.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
+    }
+    if (pctText) {
+      pctText.textContent = `${pct}%`;
+    }
+    backToTop.classList.toggle("visible", y > 40);
     lastY = y;
     ticking = false;
   };

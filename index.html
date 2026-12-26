@@ -147,10 +147,23 @@
             </div>
             <div class="ticket-divider" aria-hidden="true"></div>
             <div class="ticket-content">
-              <span class="postcard-ribbon">${cat.name}</span>
+              <div class="ticket-meta-row">
+                <span class="postcard-ribbon">${cat.name}</span>
+                <span class="word-count-box">字数: ${post.wordCount}</span>
+              </div>
+              <div class="ticket-postmark-stamp" aria-label="发布日期 ${post.date}">
+                <svg viewBox="0 0 118 68" width="114" height="66" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="34" cy="34" r="30" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="34" cy="34" r="24.5" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2.5"/>
+                  <text x="34" y="32" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700">${post.date}</text>
+                  <text x="34" y="43" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="6.8" letter-spacing="1.4" opacity="0.85">ISSUED</text>
+                  <path d="M67 22 Q74 18 81 22 T95 22 T109 22" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+                  <path d="M67 34 Q74 30 81 34 T95 34 T109 34" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+                  <path d="M67 46 Q74 42 81 46 T95 46 T109 46" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+                </svg>
+              </div>
               <h3 class="ticket-title">${post.title}</h3>
               <p class="ticket-excerpt">${post.subtitle}</p>
-              <span class="word-count-stamp">${post.wordCount} WORDS</span>
               <div class="postcard-stripe" aria-hidden="true"></div>
             </div>
           </a>

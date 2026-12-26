@@ -822,13 +822,19 @@ body.star-body .site-header {
   mask-composite: intersect;
 }
 
-/* Swallowtail Ribbon Badge */
+/* Ticket Meta Row (Swallowtail Ribbon + Hover Word-Count Box) */
+.ticket-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 .postcard-ribbon {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   margin-left: -26px;
-  margin-bottom: 14px;
   padding: 4px 18px 4px 14px;
   background: var(--card-theme-color);
   color: #ffffff;
@@ -836,6 +842,55 @@ body.star-body .site-header {
   font-weight: 600;
   letter-spacing: 0.08em;
   clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+}
+
+.word-count-box {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--card-theme-color);
+  border: 1.5px solid var(--card-theme-color);
+  padding: 2px 9px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateX(-6px) scale(0.95);
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ticket-card:hover .word-count-box {
+  opacity: 0.92;
+  transform: translateX(0) scale(1);
+}
+
+/* Circular Date Postmark Stamp with Wavy Cancellation Lines */
+.ticket-postmark-stamp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: var(--card-theme-color);
+  opacity: 0;
+  transform: scale(1.25) rotate(-10deg);
+  transition: opacity 0.26s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ticket-card:hover .ticket-postmark-stamp {
+  opacity: 0.92;
+  transform: scale(1) rotate(-6deg);
+}
+
+@media (hover: none) {
+  .word-count-box {
+    opacity: 0.72;
+    transform: none;
+  }
+  .ticket-postmark-stamp {
+    opacity: 0.72;
+    transform: scale(0.9) rotate(-6deg);
+  }
 }
 
 .ticket-title {
@@ -1983,28 +2038,109 @@ body.is-category .feed-section {
   font-weight: 700;
 }
 
-/* Mailbox (信箱) Composer */
-.mailbox-sheet {
-  padding-top: 84px;
+/* Guestbook (GUESTBOOK / 信箱) Airy Broadcast + Radar + Minimal Composer */
+.guestbook-shell {
+  max-width: 860px;
 }
 
-.mailbox-intro {
-  margin-bottom: 30px;
+.guestbook-broadcast {
+  text-align: center;
+  padding: 10px 16px 34px;
 }
 
-.mailbox-intro h2 {
+.broadcast-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.broadcast-heading {
   font-family: var(--font-serif);
-  font-size: 1.6rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
   font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--text-main);
-  margin-bottom: 10px;
+  margin-bottom: 22px;
 }
 
-.mailbox-intro p {
-  font-size: 15px;
+.broadcast-terminal {
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
   color: var(--text-secondary);
-  line-height: 1.85;
+  line-height: 1.75;
+}
+
+.guestbook-divider {
+  border-top: 1px dashed var(--border-mid);
+  margin: 8px 0 38px;
+}
+
+.radar-section {
+  margin-bottom: 42px;
+}
+
+.radar-label {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 24px;
+}
+
+.radar-panel {
+  position: relative;
+  min-height: 220px;
+  border: 1.5px dashed #c8c5bc;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(236, 233, 225, 0.55));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.radar-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.radar-status-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.guestbook-composer-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 32px 36px;
+  box-shadow: 0 10px 28px rgba(20, 43, 66, 0.05);
+}
+
+.composer-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 680px) {
+  .composer-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .guestbook-composer-card {
+    padding: 24px 20px;
+  }
 }
 
 .mailbox-composer {
@@ -2592,25 +2728,23 @@ body.star-body .site-footer {
   position: fixed;
   right: 28px;
   bottom: 28px;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  border: 1.5px dashed var(--border-dash);
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--theme-ink);
+  border: none;
+  background: #ffffff;
+  color: var(--theme-stamp-red);
   font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 700;
   cursor: pointer;
   z-index: 90;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(20, 43, 66, 0.1);
+  box-shadow: 0 6px 22px rgba(20, 43, 66, 0.12);
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.2s ease;
 }
 
 .back-to-top-btn.visible {
@@ -2620,9 +2754,57 @@ body.star-body .site-footer {
 }
 
 .back-to-top-btn:hover {
-  border-color: var(--theme-ink);
-  color: var(--theme-red);
   transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(20, 43, 66, 0.18);
+}
+
+.btt-ring {
+  position: absolute;
+  inset: 0;
+  width: 46px;
+  height: 46px;
+  transform: rotate(-90deg);
+}
+
+.btt-track {
+  fill: none;
+  stroke: #ebe9e4;
+  stroke-width: 2.2;
+}
+
+.btt-progress {
+  fill: none;
+  stroke: var(--theme-stamp-red);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.btt-pct {
+  position: relative;
+  z-index: 2;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--theme-stamp-red);
+  transition: opacity 0.18s ease;
+}
+
+.btt-arrow {
+  position: absolute;
+  z-index: 2;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--theme-stamp-red);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.back-to-top-btn:hover .btt-pct {
+  opacity: 0;
+}
+
+.back-to-top-btn:hover .btt-arrow {
+  opacity: 1;
 }
 
 .friends-shell {

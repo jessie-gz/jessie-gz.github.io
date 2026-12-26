@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>关于 · Jessie BLOG.</title>
+  <title>孤星 · Jessie BLOG.</title>
   <meta name="description" content="关于 Jessie BLOG. · 星屿邮局 — AI Agent 学习笔记与个人写作驿站。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="关于 · Jessie BLOG." />
+  <meta property="og:title" content="孤星 · Jessie BLOG." />
   <meta property="og:description" content="关于星屿邮局与主理人 Jessie。" />
   <meta property="og:image" content="https://jessie-gz.github.io/assets/bg-xingfeng.jpg" />
   <link rel="alternate" type="application/rss+xml" title="Jessie BLOG. RSS" href="./rss.xml" />
@@ -15,14 +15,26 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
-  <main class="archive-shell">
-    <header class="page-watermark-header">
+<body class="star-body">
+  <!-- 固定星图方格纸背景 + 同心轨道圆 + 7 颗呼吸星点 -->
+  <div class="star-bg-layer" aria-hidden="true">
+    <div class="tactical-grid"></div>
+    <span class="planet p-blue-large"></span>
+    <span class="planet p-orange-dust"></span>
+    <span class="planet p-mint-cyan"></span>
+    <span class="planet p-ink-dark"></span>
+    <span class="planet p-blue-small"></span>
+    <span class="planet p-error-red"></span>
+    <span class="planet p-error-red-mini"></span>
+  </div>
+
+  <main class="bento-shell">
+    <header class="page-watermark-header about-watermark-header">
       <div class="page-watermark-bg" aria-hidden="true">ABOUT</div>
       <h1 class="page-watermark-title">孤星</h1>
     </header>
 
-    <article class="about-sheet" id="about-sheet"></article>
+    <section class="bento-grid" id="bento-grid" aria-label="关于星屿邮局 Bento 档案"></section>
   </main>
 
   <script type="module">
@@ -30,60 +42,139 @@
     import { loadPosts } from "./posts-loader.js";
     import { mountChrome } from "./layout.js";
 
-    document.title = `关于 · ${SITE_CONFIG.siteTitle}`;
+    document.title = `孤星 · ${SITE_CONFIG.siteTitle}`;
     const POSTS = await loadPosts();
     mountChrome({ activePage: "about", posts: POSTS });
 
-    const { about, author, authorRole, categories } = SITE_CONFIG;
-    const sheet = document.getElementById("about-sheet");
-    sheet.innerHTML = `
-      <span class="sheet-ribbon" style="top:42px;background:var(--theme-ink);">孤星档案</span>
+    const totalWords = POSTS.reduce((sum, p) => sum + (Number(p.wordCount) || 0), 0);
+    const totalPosts = String(POSTS.length).padStart(3, "0");
 
-      <div class="about-lead">
-        <div class="about-avatar">
-          <img src="./assets/avatar.jpg" alt="${author}" />
+    const grid = document.getElementById("bento-grid");
+    grid.innerHTML = `
+      <!-- Area B (左侧纵长编辑卡片) -->
+      <article class="bento-card area-b">
+        <div class="news-meta">
+          <img src="./assets/avatar.jpg" alt="${SITE_CONFIG.author}" class="news-avatar" />
+          <span class="news-postmark">POSTMARK [ JESSIE ]</span>
         </div>
-        <h2 class="about-name">${about.title}</h2>
-        <p class="about-role">${author} · ${authorRole}</p>
-      </div>
+        <h2 class="news-title">欢迎光临，<br/>要寄信吗？</h2>
+        <div class="news-divider"></div>
+        <div class="news-body">
+          <p>这是一座漂浮在静谧航线上的个人邮局——「星屿邮局」。</p>
+          <p>在这里，我用缓慢而笃定的纸墨节奏，系统记录 AI Agent 学习路上的每一次拆解：从 ReAct 循环、工具调用、上下文工程，到多智能体协同与深夜复盘。</p>
+          <p>比起转瞬即逝的信息流，我更相信把思考认真折好、盖上邮戳再寄出的力量。</p>
+          <blockquote class="news-quote">A longer road, a quieter self. 路还很长，先静下来把每一步写清楚。</blockquote>
+        </div>
+      </article>
 
-      <div class="article-prose">
-        ${about.paragraphs.map((p) => `<p>${p}</p>`).join("")}
-      </div>
+      <!-- Area A (右上宽幅接线问候卡) -->
+      <article class="bento-card area-a">
+        <div class="bento-card-header">
+          <span class="signal-dot-inline" aria-hidden="true"></span>
+          <span>接线中...</span>
+        </div>
+        <div class="greeting-body">
+          <p>哦，有人收到了这条来自静谧频段的讯号吗？</p>
+          <p>你好，这里是星屿邮局的主理人、唯一的寄信人、兼任 AI Agent 学习记录员——<strong>Jessie</strong>。</p>
+          <p>此处存放着我的 Agent 笔记、系统实验手稿、论文精读与夜行随笔。你所收到的每一段电波，最终都会坍缩成一张封存的时间切片。欢迎拆阅。</p>
+        </div>
+      </article>
 
-      <div class="colophon-list">
-        ${about.colophon.map((row) => `
-          <div class="colophon-row">
-            <span class="colophon-key">${row.label}</span>
-            <span class="colophon-val">${row.value}</span>
+      <!-- Area C (中下铭牌卡 · Brand & Engine) -->
+      <article class="bento-card area-c style-plaque">
+        <div class="plaque-content">
+          <div class="plaque-sub">本局隶属于星屿航站</div>
+          <div class="plaque-brand">
+            <span class="plaque-cursive">${SITE_CONFIG.brandCursive}</span>
+            <span class="plaque-bold">${SITE_CONFIG.brandBold}<span style="color:var(--theme-red);">.</span></span>
           </div>
-        `).join("")}
-      </div>
-
-      <div>
-        <h3 style="font-family:var(--font-serif);font-size:1.2rem;margin-bottom:14px;">频段索引</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
-          ${categories.map((cat) => {
-            const cnt = POSTS.filter((p) => p.category === cat.id).length;
-            return `
-              <a href="./index.html?category=${encodeURIComponent(cat.id)}" class="pager-link" style="display:block;">
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-                  <span style="font-weight:700;color:${cat.color};">● ${cat.name}</span>
-                  <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">${cnt} 篇</span>
-                </div>
-                <div style="font-size:12.5px;color:var(--text-secondary);">${cat.desc}</div>
-              </a>
-            `;
-          }).join("")}
+          <div class="plaque-specs">
+            <div class="spec-row"><span>ENGINE:</span><strong>Vanilla ESM + MD</strong></div>
+            <div class="spec-row"><span>TYPEFACE:</span><strong>汇文明朝 × 京华老宋</strong></div>
+            <div class="spec-row"><span>HOST:</span><strong>GitHub Pages</strong></div>
+          </div>
+          <div class="plaque-stamp">STATION ONLINE</div>
         </div>
-      </div>
+      </article>
 
-      <div class="about-links">
-        ${about.links.map((l) => `
-          <a href="${l.url}" ${l.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} class="about-link-btn">${l.label} ↗</a>
-        `).join("")}
-      </div>
+      <!-- Area D (右下钴蓝蓝图广播纪录卡) -->
+      <article class="bento-card area-d style-blueprint">
+        <div class="bp-header">
+          <span>广播纪录</span>
+          <span class="bp-en">BROADCAST LOG</span>
+        </div>
+        <div class="bp-scroll-area">
+          <div class="timeline-year">2026 <span class="year-ver">/ v1</span></div>
+          <div class="bp-timeline">
+            <div class="bp-event">
+              <span class="timeline-marker"></span>
+              <div class="bp-date">12/26</div>
+              <div class="bp-text">上线「星图」友链、「信箱」留言、收音机调频分页与 RSS 自动订阅</div>
+            </div>
+            <div class="bp-event">
+              <span class="timeline-marker"></span>
+              <div class="bp-date">12/26</div>
+              <div class="bp-text">换装古籍水墨书局字体体系与定制圆形头像 Favicon</div>
+            </div>
+            <div class="bp-event">
+              <span class="timeline-marker"></span>
+              <div class="bp-date">12/26</div>
+              <div class="bp-text">升级 <code>posts/*.md</code> 直发引擎，GitHub Actions 自动同步索引</div>
+            </div>
+            <div class="bp-event">
+              <span class="timeline-marker"></span>
+              <div class="bp-date">12/26</div>
+              <div class="bp-text">寄出第一封信《夜行手记 · 第一夜》，星屿邮局正式启航</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Area E (左下宽幅遥测运行时间与统计卡) -->
+      <article class="bento-card area-e style-telemetry">
+        <div class="telemetry-top">
+          <div class="telemetry-label">STATION UPTIME · 邮局已连续稳定发报</div>
+          <div class="live-uptime" id="live-uptime">
+            <span>00</span><small>DAYS</small>
+            <span>00</span><small>HRS</small>
+            <span>00</span><small>MIN</small>
+            <span>00</span><small>SEC</small>
+          </div>
+        </div>
+        <div class="telemetry-divider"></div>
+        <div class="telemetry-bottom">
+          <div class="stat-pill">已寄出信札 <strong class="highlight-blue">${totalPosts}</strong> 封</div>
+          <div class="stat-pill">累计字数 <strong class="highlight-blue">${totalWords.toLocaleString()}</strong> 字</div>
+          <div class="stat-pill">开放频段 <strong class="highlight-blue">${SITE_CONFIG.categories.length}</strong> 个</div>
+          <div class="telemetry-links">
+            <a href="./guestbook.html">投递信箱 ↗</a>
+            <a href="./friends.html">星图友链 ↗</a>
+            <a href="https://github.com/jessie-gz" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
     `;
+
+    // 实时运行时间跳动（以启航日 2026-12-26 00:00:00 +08:00 为起点）
+    const launchEpoch = new Date("2026-12-26T00:00:00+08:00").getTime();
+    const uptimeEl = document.getElementById("live-uptime");
+    const pad2 = (n) => String(n).padStart(2, "0");
+
+    function tickUptime() {
+      const diffSec = Math.max(0, Math.floor((Date.now() - launchEpoch) / 1000));
+      const days = Math.floor(diffSec / 86400);
+      const hrs = Math.floor((diffSec % 86400) / 3600);
+      const mins = Math.floor((diffSec % 3600) / 60);
+      const secs = diffSec % 60;
+      uptimeEl.innerHTML = `
+        <span>${pad2(days)}</span><small>DAYS</small>
+        <span>${pad2(hrs)}</span><small>HRS</small>
+        <span>${pad2(mins)}</span><small>MIN</small>
+        <span>${pad2(secs)}</span><small>SEC</small>
+      `;
+    }
+    tickUptime();
+    setInterval(tickUptime, 1000);
   </script>
 </body>
 </html>

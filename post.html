@@ -25,11 +25,10 @@
     import { mountChrome } from "./layout.js";
 
     const POSTS = await loadPosts();
-    mountChrome({ activePage: "home", posts: POSTS });
-
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("slug");
     const post = POSTS.find((p) => p.slug === slug) || POSTS[0];
+    mountChrome({ activePage: "home", posts: POSTS, articleTitle: post.title });
     const cat = getCategoryById(post.category);
     const themeColor = post.accentColor || cat.color;
     const dateFmt = formatPostmarkDate(post.date);

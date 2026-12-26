@@ -4,7 +4,7 @@
 import { SITE_CONFIG, getCategoryById } from "./data.js";
 import { loadPosts } from "./posts-loader.js";
 
-export function mountChrome({ activePage = "home", posts = null } = {}) {
+export function mountChrome({ activePage = "home", posts = null, articleTitle = "" } = {}) {
   let activePosts = Array.isArray(posts) ? posts : [];
 
   function computeCatCounts(list) {
@@ -30,27 +30,30 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
         <span class="brand-sub">${SITE_CONFIG.brandSubtitle}</span>
       </a>
 
-      <nav class="site-nav" aria-label="主导航">
-        <a href="./index.html" class="nav-item ${activePage === "home" ? "active" : ""}">邮局</a>
-        <div class="nav-dropdown-wrap" id="freq-dropdown">
-          <button type="button" class="nav-item ${activePage === "category" ? "active" : ""}" aria-haspopup="true" aria-expanded="false">
-            <span>频段</span>
-            <span class="dropdown-caret">⌄</span>
-          </button>
-          <div class="nav-dropdown-menu" role="menu">
-            ${SITE_CONFIG.categories.map((cat) => `
-              <a href="./index.html?category=${encodeURIComponent(cat.id)}" class="dropdown-link" role="menuitem">
-                <span><span class="dropdown-dot" style="background:${cat.color}"></span>${cat.name}</span>
-                <span class="dropdown-count" data-cat-count="${cat.id}">${catCounts.get(cat.id) || 0}</span>
-              </a>
-            `).join("")}
+      <div class="header-center">
+        <nav class="site-nav" aria-label="主导航">
+          <a href="./index.html" class="nav-item ${activePage === "home" ? "active" : ""}">邮局</a>
+          <div class="nav-dropdown-wrap" id="freq-dropdown">
+            <button type="button" class="nav-item ${activePage === "category" ? "active" : ""}" aria-haspopup="true" aria-expanded="false">
+              <span>频段</span>
+              <span class="dropdown-caret">⌄</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              ${SITE_CONFIG.categories.map((cat) => `
+                <a href="./index.html?category=${encodeURIComponent(cat.id)}" class="dropdown-link" role="menuitem">
+                  <span><span class="dropdown-dot" style="background:${cat.color}"></span>${cat.name}</span>
+                  <span class="dropdown-count" data-cat-count="${cat.id}">${catCounts.get(cat.id) || 0}</span>
+                </a>
+              `).join("")}
+            </div>
           </div>
-        </div>
-        <a href="./guestbook.html" class="nav-item ${activePage === "guestbook" ? "active" : ""}">信箱</a>
-        <a href="./friends.html" class="nav-item ${activePage === "friends" ? "active" : ""}">星图</a>
-        <a href="./archive.html" class="nav-item ${activePage === "archive" ? "active" : ""}">往期</a>
-        <a href="./about.html" class="nav-item ${activePage === "about" ? "active" : ""}">关于</a>
-      </nav>
+          <a href="./guestbook.html" class="nav-item swap-link ${activePage === "guestbook" ? "active" : ""}" data-hover="留言"><span class="nav-text">信箱</span></a>
+          <a href="./friends.html" class="nav-item swap-link ${activePage === "friends" ? "active" : ""}" data-hover="友人"><span class="nav-text">星图</span></a>
+          <a href="./archive.html" class="nav-item swap-link ${activePage === "archive" ? "active" : ""}" data-hover="归档"><span class="nav-text">往期</span></a>
+          <a href="./about.html" class="nav-item swap-link ${activePage === "about" ? "active" : ""}" data-hover="关于"><span class="nav-text">孤星</span></a>
+        </nav>
+        ${articleTitle ? `<div class="header-article-title" id="header-article-title">${articleTitle}</div>` : ""}
+      </div>
 
       <div class="header-actions">
         <button type="button" class="icon-btn" id="open-search-btn" title="搜索信札 (/)" aria-label="搜索信札">
@@ -140,13 +143,47 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
   document.body.appendChild(backToTop);
   document.body.appendChild(searchBackdrop);
 
-  // 滚动阴影与回到顶部按钮显隐
-  const onScroll = () => {
-    header.classList.toggle("scrolled", window.scrollY > 12);
-    backToTop.classList.toggle("visible", window.scrollY > 320);
+  // 滚动自动隐藏/上滑显示导航栏 + 文章标题形态切换 + 回到顶部按钮显隐
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  const updateScrollUI = () => {
+    const y = window.scrollY;
+
+    if (y <= 80) {
+      header.classList.remove("is-scrolled", "is-hidden");
+    } else {
+      header.classList.add("is-scrolled");
+      if (y > lastY && y > 200) {
+        header.classList.add("is-hidden");
+      } else if (y < lastY) {
+        header.classList.remove("is-hidden");
+      }
+    }
+
+    if (articleTitle) {
+      const titleEl = document.querySelector(".article-title");
+      if (titleEl) {
+        header.classList.toggle("mode-article-title", titleEl.getBoundingClientRect().bottom < 80);
+      }
+    }
+
+    backToTop.classList.toggle("visible", y > 320);
+    lastY = y;
+    ticking = false;
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollUI);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollUI();
 
   backToTop.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });

@@ -185,3 +185,41 @@ export function formatPostmarkDate(isoDate) {
     stampTop: `${months[mIdx]} ${d}`
   };
 }
+
+// =========================================================================
+// 友链（星图）配置：直接在此增删你的朋友站点即可
+// =========================================================================
+export const MY_FRIEND_CARD = {
+  name: "Jessie BLOG. · 星屿邮局",
+  url: "https://jessie-gz.github.io/",
+  avatar: "https://jessie-gz.github.io/assets/avatar.jpg",
+  desc: "星屿邮局 · Agent 学习笔记与夜行手记"
+};
+
+export const FRIENDS = [
+  {
+    name: "AkiDAY. 孤星邮局",
+    url: "https://blog.akiday.com/",
+    initial: "A",
+    badge: "DESIGN INSPO",
+    accentColor: "#142b42",
+    desc: "本站邮局纸张与票根美学的灵感源泉，温暖克制的独立写作驿站。"
+  },
+  {
+    name: "Lil'Log · Lilian Weng",
+    url: "https://lilianweng.github.io/",
+    initial: "L",
+    badge: "AGENT",
+    accentColor: "#2c6e6a",
+    desc: "LLM Powered Autonomous Agents 等 AI Agent 领域必读长文博客。"
+  },
+  {
+    name: "Anthropic Engineering",
+    url: "https://www.anthropic.com/engineering",
+    initial: "E",
+    badge: "SYSTEMS",
+    accentColor: "#8c7a6b",
+    desc: "Building Effective Agents 与上下文工程、多智能体系统实践指南。"
+  }
+];
+

@@ -47,6 +47,7 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
           </div>
         </div>
         <a href="./archive.html" class="nav-item ${activePage === "archive" ? "active" : ""}">往期</a>
+        <a href="./friends.html" class="nav-item ${activePage === "friends" ? "active" : ""}">友链</a>
         <a href="./about.html" class="nav-item ${activePage === "about" ? "active" : ""}">孤星</a>
       </nav>
 
@@ -76,6 +77,7 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
     <a href="./index.html">邮局 · 首页</a>
     ${SITE_CONFIG.categories.map((c) => `<a href="./index.html?category=${encodeURIComponent(c.id)}">频段 · ${c.name}</a>`).join("")}
     <a href="./archive.html">往期 · 归档</a>
+    <a href="./friends.html">星图 · 友链</a>
     <a href="./about.html">孤星 · 关于</a>
   `;
 
@@ -97,7 +99,7 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
     </div>
   `;
 
-  // 4. 极简版权页脚
+  // 4. 极简版权页脚（含真实 RSS SIGNAL 订阅链接）
   const footer = document.createElement("footer");
   footer.className = "site-footer";
   footer.innerHTML = `
@@ -107,20 +109,37 @@ export function mountChrome({ activePage = "home", posts = null } = {}) {
       <span>${SITE_CONFIG.copyright}</span>
       <span class="footer-sep">·</span>
       <span>ALL RIGHTS RESERVED</span>
+      <span class="footer-sep">·</span>
+      <a href="./rss.xml" target="_blank" rel="noopener" class="footer-rss-link">RSS SIGNAL</a>
     </div>
   `;
+
+  // 5. 回到顶部邮戳按钮（滚动超过 320px 显示）
+  const backToTop = document.createElement("button");
+  backToTop.type = "button";
+  backToTop.className = "back-to-top-btn";
+  backToTop.id = "back-to-top-btn";
+  backToTop.title = "回到顶部";
+  backToTop.setAttribute("aria-label", "回到顶部");
+  backToTop.innerHTML = "↑";
 
   document.body.prepend(mobileDrawer);
   document.body.prepend(header);
   document.body.appendChild(footer);
+  document.body.appendChild(backToTop);
   document.body.appendChild(searchBackdrop);
 
-  // 滚动阴影
+  // 滚动阴影与回到顶部按钮显隐
   const onScroll = () => {
     header.classList.toggle("scrolled", window.scrollY > 12);
+    backToTop.classList.toggle("visible", window.scrollY > 320);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   // 频段点击切换（兼容触屏）
   const freqWrap = document.getElementById("freq-dropdown");

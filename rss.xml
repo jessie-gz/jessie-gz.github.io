@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Jessie BLOG. · 星屿邮局</title>
+    <link>https://jessie-gz.github.io/</link>
+    <description>星屿邮局 · Agent 学习笔记与夜行手记</description>
+    <language>zh-CN</language>
+    <atom:link href="https://jessie-gz.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 26 Dec 2026 11:52:27 GMT</lastBuildDate>
+    <item>
+      <title>夜行手记 · 第一夜</title>
+      <link>https://jessie-gz.github.io/post.html?slug=first-night</link>
+      <guid isPermaLink="true">https://jessie-gz.github.io/post.html?slug=first-night</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <description>点亮星屿邮局的第一盏灯，从今晚开始系统记录我的 Agent 学习笔记</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星图 · 友链 | Jessie BLOG.</title>
+  <meta name="description" content="星屿邮局的星图友链，收藏散落在互联网深空里的同频博客与 AI Agent 学习站点。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="星图 · 友链 | Jessie BLOG." />
+  <meta property="og:description" content="星屿邮局的星图友链与名片交换。" />
+  <meta property="og:image" content="https://jessie-gz.github.io/assets/bg-xingfeng.jpg" />
+  <link rel="alternate" type="application/rss+xml" title="Jessie BLOG. RSS" href="./rss.xml" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="archive-shell friends-shell">
+    <header class="page-watermark-header">
+      <div class="page-watermark-bg" aria-hidden="true">LINKS</div>
+      <h1 class="page-watermark-title">星图 · 友链</h1>
+    </header>
+
+    <p class="friends-intro">散落在互联网深空里的同频驿站与灵感来信。</p>
+
+    <section class="friend-grid" id="friend-grid" aria-label="友情链接列表"></section>
+
+    <section class="friend-exchange-box" id="friend-exchange-box" aria-label="交换友链"></section>
+  </main>
+
+  <script type="module">
+    import { SITE_CONFIG, FRIENDS, MY_FRIEND_CARD } from "./data.js";
+    import { loadPosts } from "./posts-loader.js";
+    import { mountChrome } from "./layout.js";
+
+    document.title = `星图 · 友链 | ${SITE_CONFIG.siteTitle}`;
+    const POSTS = await loadPosts();
+    mountChrome({ activePage: "friends", posts: POSTS });
+
+    // 1. 渲染友链名片网格
+    const grid = document.getElementById("friend-grid");
+    grid.innerHTML = FRIENDS.map((f, idx) => {
+      let domain = f.url;
+      try {
+        domain = new URL(f.url).hostname;
+      } catch {
+        // keep raw url
+      }
+      const initial = (f.initial || f.name.slice(0, 1)).toUpperCase();
+      const accent = f.accentColor || "#142b42";
+
+      return `
+        <a
+          href="${f.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="friend-card"
+          style="--card-theme-color:${accent};animation-delay:${idx * 0.06}s;"
+        >
+          <div class="friend-card-top">
+            <div class="friend-avatar" style="background:${accent};">
+              ${f.avatar
+                ? `<img src="${f.avatar}" alt="${f.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="friend-avatar-fallback" style="display:none;">${initial}</span>`
+                : `<span class="friend-avatar-fallback">${initial}</span>`}
+            </div>
+            <div class="friend-info">
+              <div class="friend-name-row">
+                <h2 class="friend-name">${f.name}</h2>
+                ${f.badge ? `<span class="friend-badge">${f.badge}</span>` : ""}
+              </div>
+              <div class="friend-domain">${domain} ↗</div>
+            </div>
+          </div>
+          <p class="friend-desc">${f.desc}</p>
+          <div class="postcard-stripe" aria-hidden="true"></div>
+        </a>
+      `;
+    }).join("");
+
+    // 2. 渲染「交换友链 · 投递名片」区块 + 一键复制
+    const exchangeBox = document.getElementById("friend-exchange-box");
+    exchangeBox.innerHTML = `
+      <div class="exchange-header">
+        <div>
+          <span class="exchange-stamp">EXCHANGE · 投递名片</span>
+          <h2 class="exchange-title">交换友链</h2>
+          <p class="exchange-sub">欢迎同样热爱写作、独立博客或 AI Agent 探索的朋友互换星图坐标。</p>
+        </div>
+        <button type="button" class="copy-card-btn" id="copy-my-card-btn">
+          <span>📋</span>
+          <span>一键复制本站信息</span>
+        </button>
+      </div>
+      <div class="exchange-card-preview">
+        <div class="exchange-row"><span class="exchange-key">名称</span><span class="exchange-val">${MY_FRIEND_CARD.name}</span></div>
+        <div class="exchange-row"><span class="exchange-key">链接</span><span class="exchange-val">${MY_FRIEND_CARD.url}</span></div>
+        <div class="exchange-row"><span class="exchange-key">头像</span><span class="exchange-val">${MY_FRIEND_CARD.avatar}</span></div>
+        <div class="exchange-row"><span class="exchange-key">简介</span><span class="exchange-val">${MY_FRIEND_CARD.desc}</span></div>
+      </div>
+    `;
+
+    const copyBtn = document.getElementById("copy-my-card-btn");
+    const cardPayload = [
+      `名称: ${MY_FRIEND_CARD.name}`,
+      `链接: ${MY_FRIEND_CARD.url}`,
+      `头像: ${MY_FRIEND_CARD.avatar}`,
+      `简介: ${MY_FRIEND_CARD.desc}`
+    ].join("\n");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(cardPayload);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = cardPayload;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        copyBtn.classList.add("copied");
+        copyBtn.innerHTML = `<span>✓</span><span>已复制名片</span>`;
+        setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          copyBtn.innerHTML = `<span>📋</span><span>一键复制本站信息</span>`;
+        }, 2200);
+      } catch {
+        copyBtn.innerHTML = `<span>复制失败，请手动选取</span>`;
+      }
+    });
+  </script>
+</body>
+</html>

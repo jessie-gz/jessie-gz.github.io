@@ -21,18 +21,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Ensure fresh posts/index.json
-        run: |
-          node -e '
-            const fs = require("fs");
-            const path = require("path");
-            const dir = path.join(process.cwd(), "posts");
-            const files = fs.existsSync(dir)
-              ? fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort()
-              : [];
-            fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(files, null, 2) + "\n");
-            console.log("Prepared posts/index.json:", files);
-          '
+      - name: Ensure fresh posts/index.json and rss.xml
+        run: node scripts/sync-feeds.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

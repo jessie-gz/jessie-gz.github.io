@@ -2064,7 +2064,7 @@ body.star-body {
 .star-bg-layer {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
 }
@@ -2077,15 +2077,15 @@ body.star-body {
       circle at 50% 30%,
       transparent 0,
       transparent 98px,
-      color-mix(in srgb, var(--theme-blue) 8%, transparent) 98px,
-      color-mix(in srgb, var(--theme-blue) 8%, transparent) 100px
+      color-mix(in srgb, var(--theme-blue) 11%, transparent) 98px,
+      color-mix(in srgb, var(--theme-blue) 11%, transparent) 100px
     ),
-    linear-gradient(color-mix(in srgb, var(--theme-blue) 12%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--theme-blue) 12%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--theme-blue) 13%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--theme-blue) 13%, transparent) 1px, transparent 1px);
   background-position: 50%, 0 0, 0 0;
   background-size: 100% 100%, 20px 20px, 20px 20px;
-  -webkit-mask-image: radial-gradient(at 50% 40%, #000 15%, transparent 85%);
-  mask-image: radial-gradient(at 50% 40%, #000 15%, transparent 85%);
+  -webkit-mask-image: radial-gradient(at 50% 40%, #000 18%, transparent 88%);
+  mask-image: radial-gradient(at 50% 40%, #000 18%, transparent 88%);
 }
 
 @keyframes star-pulse {
@@ -2176,9 +2176,16 @@ body.star-body {
 }
 
 .bento-shell {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
   padding: 28px 32px 96px;
+}
+
+body.star-body .site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .about-watermark-header {

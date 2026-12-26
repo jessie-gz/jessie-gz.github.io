@@ -1,0 +1,26 @@
+# Dependencies & build caches
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# macOS & editor clutter
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.vscode/
+.idea/
+
+# Strictly block any secrets, keys, env or logs
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pub
+*.log
+*.sqlite
+*.sqlite3
+*.db
+secrets/
+private/

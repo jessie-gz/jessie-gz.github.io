@@ -16,16 +16,9 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="star-body">
-  <!-- 固定星图方格纸背景 + 同心轨道圆 + 7 颗呼吸星点 -->
+  <!-- 固定星图方格纸 + 同心缓慢公转星轨层 -->
   <div class="star-bg-layer" aria-hidden="true">
     <div class="tactical-grid"></div>
-    <span class="planet p-blue-large"></span>
-    <span class="planet p-orange-dust"></span>
-    <span class="planet p-mint-cyan"></span>
-    <span class="planet p-ink-dark"></span>
-    <span class="planet p-blue-small"></span>
-    <span class="planet p-error-red"></span>
-    <span class="planet p-error-red-mini"></span>
   </div>
 
   <main class="bento-shell">
@@ -41,8 +34,10 @@
     import { SITE_CONFIG } from "./data.js";
     import { loadPosts } from "./posts-loader.js";
     import { mountChrome } from "./layout.js";
+    import { mountOrbitalBg } from "./orbital-bg.js";
 
     document.title = `孤星 · ${SITE_CONFIG.siteTitle}`;
+    mountOrbitalBg();
     const POSTS = await loadPosts();
     mountChrome({ activePage: "about", posts: POSTS });
 

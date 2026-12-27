@@ -3195,7 +3195,7 @@ html.portal-pending body {
 .portal-stage {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 20.5%;
+  transform-origin: 50% 42.5%;
   will-change: transform;
 }
 
@@ -3206,8 +3206,8 @@ html.portal-pending body {
     linear-gradient(color-mix(in srgb, var(--theme-blue) 10%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in srgb, var(--theme-blue) 10%, transparent) 1px, transparent 1px);
   background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(at 50% 20.5%, #000 18%, transparent 86%);
-  mask-image: radial-gradient(at 50% 20.5%, #000 18%, transparent 86%);
+  -webkit-mask-image: radial-gradient(at 50% 42.5%, #000 18%, transparent 84%);
+  mask-image: radial-gradient(at 50% 42.5%, #000 18%, transparent 84%);
 }
 
 .portal-orbit-svg,
@@ -3226,7 +3226,7 @@ html.portal-pending body {
 .portal-warp-bloom {
   position: absolute;
   left: 50%;
-  top: 20.5%;
+  top: 42.5%;
   width: 560px;
   height: 560px;
   transform: translate(-50%, -50%) scale(0.6);
@@ -3237,11 +3237,11 @@ html.portal-pending body {
   z-index: 14;
 }
 
-/* Crisp, Zero-Blur Title Lockup at exact 50% 20.5% upper-fifth focal point */
+/* Crisp, Zero-Blur Title Lockup at optical center (50%, 42.5%) */
 .portal-title-lockup {
   position: absolute;
   left: 50%;
-  top: 20.5%;
+  top: 42.5%;
   transform: translate(-50%, -50%);
   z-index: 18;
   text-align: center;
@@ -3281,13 +3281,13 @@ html.portal-pending body {
   white-space: nowrap;
 }
 
-/* Top-Left Anchored Translucent Archival Observatory Card */
+/* Sleek Centered Bottom-Docked Horizontal 3-Column Archival Bar */
 .portal-lower-band {
   position: absolute;
-  top: 22px;
-  left: 24px;
-  width: 294px;
-  max-width: calc(100vw - 32px);
+  left: 50%;
+  bottom: 46px;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 32px));
   z-index: 18;
   pointer-events: none;
   transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
@@ -3295,21 +3295,22 @@ html.portal-pending body {
 
 .portal-lower-band.dissolving {
   opacity: 0;
-  transform: translate(-10px, -10px) scale(0.96);
+  transform: translate(-50%, 14px) scale(0.97);
   filter: blur(5px);
 }
 
 .portal-station-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 15px 18px;
+  display: grid;
+  grid-template-columns: 1.05fr 1.18fr 0.92fr;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 22px;
   background: rgba(250, 250, 250, 0.8);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(20, 43, 66, 0.11);
   border-radius: 4px;
-  box-shadow: 0 12px 32px rgba(20, 43, 66, 0.06);
+  box-shadow: 0 10px 30px rgba(20, 43, 66, 0.06);
 }
 
 .strip-identity {
@@ -3319,8 +3320,8 @@ html.portal-pending body {
 }
 
 .strip-avatar {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
@@ -3333,18 +3334,18 @@ html.portal-pending body {
   align-items: baseline;
   gap: 4px;
   line-height: 1;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .strip-cursive {
   font-family: var(--font-cursive);
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   color: var(--theme-ink);
 }
 
 .strip-bold {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #111111;
@@ -3356,17 +3357,17 @@ html.portal-pending body {
 }
 
 .strip-telemetry {
-  border-top: 1px dashed rgba(20, 43, 66, 0.14);
-  border-bottom: 1px dashed rgba(20, 43, 66, 0.14);
-  padding: 10px 0;
+  border-left: 1px dashed rgba(20, 43, 66, 0.14);
+  border-right: 1px dashed rgba(20, 43, 66, 0.14);
+  padding: 2px 16px;
   display: grid;
-  gap: 6px;
+  gap: 5px;
 }
 
 .strip-status-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-size: 11.5px;
   color: var(--text-secondary);
 }
@@ -3400,7 +3401,7 @@ html.portal-pending body {
 .strip-freqs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 10px;
+  gap: 5px 10px;
 }
 
 .strip-freq-badge {
@@ -3413,8 +3414,8 @@ html.portal-pending body {
 }
 
 .strip-freq-dot {
-  width: 6.5px;
-  height: 6.5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -3427,10 +3428,10 @@ html.portal-pending body {
 .portal-whisper-hint {
   position: absolute;
   left: 50%;
-  bottom: 36px;
+  bottom: 14px;
   transform: translateX(-50%);
   z-index: 18;
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: 0.2em;
   text-indent: 0.2em;
   color: var(--text-muted);
@@ -3447,12 +3448,19 @@ html.portal-pending body {
 
 @media (max-width: 780px) {
   .portal-lower-band {
-    top: 14px;
-    left: 14px;
-    width: calc(100vw - 28px);
+    bottom: 42px;
   }
-  .portal-title-lockup {
-    top: 52%;
+  .portal-station-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .strip-telemetry {
+    border-left: none;
+    border-right: none;
+    border-top: 1px dashed rgba(20, 43, 66, 0.14);
+    border-bottom: 1px dashed rgba(20, 43, 66, 0.14);
+    padding: 8px 0;
   }
 }
 

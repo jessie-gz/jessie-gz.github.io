@@ -7,12 +7,12 @@ import { SITE_CONFIG } from "./data.js";
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const ORBITS = [
-  { id: "ep1", r: 100, color: "#ff6f61", size: 6.5, speed: 0.17,  dir:  1, angle: -0.62, baseTail: 34, label: "AGENT" },
-  { id: "ep2", r: 200, color: "#3ba69e", size: 8.5, speed: 0.12,  dir: -1, angle:  0.48, baseTail: 30, label: "SYSTEM" },
-  { id: "ep3", r: 300, color: "#1e3a8a", size: 10,  speed: 0.084, dir:  1, angle:  2.32, baseTail: 26, label: "PAPERS" },
-  { id: "ep4", r: 400, color: "#b23a3a", size: 8,   speed: 0.060, dir:  1, angle: -2.18, baseTail: 24, label: "NIGHT" },
-  { id: "ep5", r: 500, color: "#142b42", size: 9,   speed: 0.044, dir: -1, angle:  0.92, baseTail: 22, label: "" },
-  { id: "ep6", r: 600, color: "#3b6998", size: 11,  speed: 0.034, dir:  1, angle: -0.22, baseTail: 20, label: "" }
+  { id: "ep1", rf: 0.32, color: "#ff6f61", size: 6.0, speed: 0.17,  dir:  1, angle: -0.62, baseTail: 34, label: "AGENT" },
+  { id: "ep2", rf: 0.46, color: "#3ba69e", size: 7.5, speed: 0.12,  dir: -1, angle:  0.48, baseTail: 30, label: "SYSTEM" },
+  { id: "ep3", rf: 0.60, color: "#1e3a8a", size: 9.0, speed: 0.084, dir:  1, angle:  2.32, baseTail: 26, label: "PAPERS" },
+  { id: "ep4", rf: 0.74, color: "#b23a3a", size: 7.5, speed: 0.060, dir:  1, angle: -2.18, baseTail: 24, label: "NIGHT" },
+  { id: "ep5", rf: 0.87, color: "#142b42", size: 8.5, speed: 0.044, dir: -1, angle:  0.92, baseTail: 22, label: "" },
+  { id: "ep6", rf: 1.00, color: "#3b6998", size: 9.5, speed: 0.034, dir:  1, angle: -0.22, baseTail: 20, label: "" }
 ];
 
 const TUNNEL_PALETTE = [
@@ -137,7 +137,7 @@ export function initEntryPortal({ posts = [] } = {}) {
   glowFilter.appendChild(merge);
   defs.appendChild(glowFilter);
 
-  const maskGrad = createSvgEl("radialGradient", { id: "ep-ring-fade", cx: "50%", cy: "20.5%", r: "68%" });
+  const maskGrad = createSvgEl("radialGradient", { id: "ep-ring-fade", cx: "50%", cy: "42.5%", r: "65%" });
   maskGrad.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": "#ffffff", "stop-opacity": "1" }));
   maskGrad.appendChild(createSvgEl("stop", { offset: "72%", "stop-color": "#ffffff", "stop-opacity": "0.85" }));
   maskGrad.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": "#ffffff", "stop-opacity": "0.18" }));
@@ -164,13 +164,13 @@ export function initEntryPortal({ posts = [] } = {}) {
   guideGroup.appendChild(crossV);
 
   const CARDINALS = [
-    { txt: "N · 00°", dx: 0, dy: -112, anchor: "middle" },
-    { txt: "E · 90°", dx: 316, dy: 4, anchor: "start" },
-    { txt: "S · 180°", dx: 0, dy: 222, anchor: "middle" },
-    { txt: "W · 270°", dx: -316, dy: 4, anchor: "end" }
+    { key: "N", txt: "N · 00°", anchor: "middle" },
+    { key: "E", txt: "E · 90°", anchor: "start" },
+    { key: "S", txt: "S · 180°", anchor: "middle" },
+    { key: "W", txt: "W · 270°", anchor: "end" }
   ].map((c) => {
     const t = createSvgEl("text", {
-      fill: "rgba(20, 43, 66, 0.34)",
+      fill: "rgba(20, 43, 66, 0.36)",
       "font-family": "JetBrains Mono, monospace",
       "font-size": "9.5",
       "letter-spacing": "1.2",
@@ -189,8 +189,18 @@ export function initEntryPortal({ posts = [] } = {}) {
   orbitSvg.appendChild(trailsGroup);
   orbitSvg.appendChild(planetsGroup);
 
+  // Subtle decorative outer atmospheric arc at 1.22 * maxPlanetR
+  const outerAtmoRing = createSvgEl("circle", {
+    r: 360,
+    fill: "none",
+    stroke: "rgba(30, 58, 138, 0.065)",
+    "stroke-width": "1",
+    "stroke-dasharray": "5 7"
+  });
+  ringsGroup.appendChild(outerAtmoRing);
+
   items.forEach((o) => {
-    o.ringEl = createSvgEl("circle", { r: o.r, fill: "none", stroke: "rgba(30, 58, 138, 0.13)", "stroke-width": "1.2" });
+    o.ringEl = createSvgEl("circle", { r: 100, fill: "none", stroke: "rgba(30, 58, 138, 0.13)", "stroke-width": "1.2" });
     ringsGroup.appendChild(o.ringEl);
 
     o.trailEl = createSvgEl("path", { fill: "none", stroke: `url(#ep-grad-${o.id})`, "stroke-width": "2.2", "stroke-linecap": "round" });
@@ -293,7 +303,8 @@ export function initEntryPortal({ posts = [] } = {}) {
     const w = window.innerWidth;
     const h = window.innerHeight;
     const cx = w * 0.5;
-    const cy = h * 0.205;
+    const cy = h * 0.425;
+    const maxPlanetR = Math.max(120, Math.min(w * 0.42, h * 0.365));
 
     crossH.setAttribute("x1", "0");
     crossH.setAttribute("y1", cy.toFixed(1));
@@ -304,29 +315,46 @@ export function initEntryPortal({ posts = [] } = {}) {
     crossV.setAttribute("x2", cx.toFixed(1));
     crossV.setAttribute("y2", h.toFixed(1));
 
+    outerAtmoRing.setAttribute("cx", cx.toFixed(1));
+    outerAtmoRing.setAttribute("cy", cy.toFixed(1));
+    outerAtmoRing.setAttribute("r", (maxPlanetR * 1.22).toFixed(1));
+
     for (const c of CARDINALS) {
-      c.el.setAttribute("x", (cx + c.dx).toFixed(1));
-      c.el.setAttribute("y", (cy + c.dy).toFixed(1));
+      if (c.key === "N") {
+        c.el.setAttribute("x", cx.toFixed(1));
+        c.el.setAttribute("y", Math.max(22, cy - maxPlanetR - 14).toFixed(1));
+      } else if (c.key === "S") {
+        c.el.setAttribute("x", cx.toFixed(1));
+        c.el.setAttribute("y", (cy + maxPlanetR + 18).toFixed(1));
+      } else if (c.key === "E") {
+        c.el.setAttribute("x", (cx + maxPlanetR + 16).toFixed(1));
+        c.el.setAttribute("y", (cy + 3.5).toFixed(1));
+      } else if (c.key === "W") {
+        c.el.setAttribute("x", (cx - maxPlanetR - 16).toFixed(1));
+        c.el.setAttribute("y", (cy + 3.5).toFixed(1));
+      }
     }
 
     for (const o of items) {
+      const r = o.rf * maxPlanetR;
       o.ringEl.setAttribute("cx", cx.toFixed(1));
       o.ringEl.setAttribute("cy", cy.toFixed(1));
+      o.ringEl.setAttribute("r", r.toFixed(1));
 
       const theta = o.angle + o.dir * o.speed * simTime;
-      const px = cx + Math.cos(theta) * o.r;
-      const py = cy + Math.sin(theta) * o.r;
+      const px = cx + Math.cos(theta) * r;
+      const py = cy + Math.sin(theta) * r;
 
       const tailDeg = Math.min(155, o.baseTail * tailBoost);
       const tailRad = (tailDeg * Math.PI) / 180;
       const startTheta = theta - o.dir * tailRad;
-      const sx = cx + Math.cos(startTheta) * o.r;
-      const sy = cy + Math.sin(startTheta) * o.r;
+      const sx = cx + Math.cos(startTheta) * r;
+      const sy = cy + Math.sin(startTheta) * r;
       const sweepFlag = o.dir > 0 ? 1 : 0;
 
       o.trailEl.setAttribute(
         "d",
-        `M ${sx.toFixed(1)} ${sy.toFixed(1)} A ${o.r} ${o.r} 0 0 ${sweepFlag} ${px.toFixed(1)} ${py.toFixed(1)}`
+        `M ${sx.toFixed(1)} ${sy.toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${sweepFlag} ${px.toFixed(1)} ${py.toFixed(1)}`
       );
       o.trailEl.setAttribute("stroke-width", (2.2 + (tailBoost - 1) * 0.42).toFixed(2));
       o.gradEl.setAttribute("x1", sx.toFixed(1));
@@ -335,7 +363,7 @@ export function initEntryPortal({ posts = [] } = {}) {
       o.gradEl.setAttribute("y2", py.toFixed(1));
 
       o.haloEl.setAttribute("cx", px.toFixed(1));
-      o.haloEl.setAttribute("cy", cy ? py.toFixed(1) : "0");
+      o.haloEl.setAttribute("cy", py.toFixed(1));
       o.coreEl.setAttribute("cx", px.toFixed(1));
       o.coreEl.setAttribute("cy", py.toFixed(1));
       o.rimEl.setAttribute("cx", (px - o.size * 0.28).toFixed(1));

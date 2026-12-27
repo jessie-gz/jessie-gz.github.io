@@ -16,9 +16,12 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="is-home">
-  <!-- 首页顶部拍立得信笺 Hero（分类频段页自动隐藏） -->
-  <section class="hero-stationery" id="hero-stationery">
-    <div class="hero-grid" id="hero-grid"></div>
+  <!-- 首页顶部水墨纸媒跨页风 Hero（分类频段页自动隐藏） -->
+  <section class="hero-stationery hero-editorial" id="hero-stationery">
+    <div class="editorial-outer-frame" aria-hidden="true"></div>
+    <div class="editorial-vert-watermark" aria-hidden="true">星嶼</div>
+    <div class="editorial-issue-tag" id="editorial-issue-tag" aria-hidden="true">ISSUE 01 · ARCHIVE</div>
+    <div class="hero-grid editorial-grid" id="hero-grid"></div>
   </section>
   <div class="paper-stack-edge" id="paper-stack-edge" aria-hidden="true"></div>
 
@@ -67,35 +70,53 @@
     const POSTS = await loadPosts();
     mountChrome({ activePage: activeCategory ? "category" : "home", posts: POSTS });
 
-    // 1. 仅首页渲染 Hero 最新一篇信札（拍立得 + FRESH INK 印章 + 拆封阅览）
+    // 1. 仅首页渲染「方案 B · 水墨纸媒跨页风」头条 Hero
     if (!activeCategory) {
       const featured = POSTS[0];
       const heroGrid = document.getElementById("hero-grid");
       if (featured) {
+        const featCat = getCategoryById(featured.category);
+        const issueTag = document.getElementById("editorial-issue-tag");
+        if (issueTag) {
+          issueTag.textContent = `ISSUE ${featured.dispatchNo} · ${featured.date.slice(0, 7).replace("-", ".")}`;
+        }
         heroGrid.innerHTML = `
-          <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="polaroid-card" aria-label="阅读最新信札：${featured.title}">
-            <div class="polaroid-frame">
+          <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="editorial-print-frame" aria-label="阅读最新信札：${featured.title}">
+            <span class="editorial-seal" aria-hidden="true">星</span>
+            <div class="editorial-print-img-wrap">
               <img src="${featured.cover}" alt="${featured.title}" />
             </div>
+            <div class="editorial-caption-bar">
+              <span>FIG.${featured.dispatchNo} — ${featured.title}</span>
+              <span>DISPATCH NO.${featured.dispatchNo}</span>
+            </div>
           </a>
-          <div class="hero-meta-col">
+
+          <div class="editorial-meta-col">
+            <div class="editorial-epigraph">
+              <span class="editorial-epigraph-rule" aria-hidden="true"></span>
+              <span class="editorial-epigraph-text">A LONGER ROAD<br/>A QUIETER SELF</span>
+            </div>
             <div class="postal-sticker">
               <span class="sticker-lines" aria-hidden="true"></span>
               <span>FRESH INK</span>
               <span class="sticker-sep">|</span>
               <span>墨迹未干</span>
             </div>
-            <div class="dispatch-meta">
-              <span>DATE: ${featured.date}</span>
-              <span class="sep">|</span>
-              <span>DISPATCH NO.${featured.dispatchNo}</span>
-            </div>
-            <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="hero-post-title">${featured.title}</a>
-            <p class="hero-post-excerpt">${featured.subtitle}</p>
-            <div class="hero-cta-wrap">
-              <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="parcel-read-btn">
-                <span>✂</span>
+            <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="hero-post-title editorial-title">${featured.title}</a>
+            <p class="hero-post-excerpt editorial-excerpt">${featured.subtitle}</p>
+            <div class="editorial-quote">「 ${SITE_CONFIG.motto || "我要当长发文艺b"} 」 · 寄给深空的第 ${featured.dispatchNo} 封来信</div>
+            <div class="editorial-footer-bar">
+              <div class="editorial-meta-triplet">
+                <strong>NO.${featured.dispatchNo}</strong>
+                <span>/</span>
+                <span>${featCat.name}</span>
+                <span>/</span>
+                <span>${featured.wordCount} 字</span>
+              </div>
+              <a href="./post.html?slug=${encodeURIComponent(featured.slug)}" class="editorial-cta-btn">
                 <span>拆封阅览</span>
+                <span>→</span>
               </a>
             </div>
           </div>

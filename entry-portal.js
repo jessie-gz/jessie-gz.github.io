@@ -137,7 +137,7 @@ export function initEntryPortal({ posts = [] } = {}) {
   glowFilter.appendChild(merge);
   defs.appendChild(glowFilter);
 
-  const maskGrad = createSvgEl("radialGradient", { id: "ep-ring-fade", cx: "50%", cy: "30%", r: "68%" });
+  const maskGrad = createSvgEl("radialGradient", { id: "ep-ring-fade", cx: "50%", cy: "20.5%", r: "68%" });
   maskGrad.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": "#ffffff", "stop-opacity": "1" }));
   maskGrad.appendChild(createSvgEl("stop", { offset: "72%", "stop-color": "#ffffff", "stop-opacity": "0.85" }));
   maskGrad.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": "#ffffff", "stop-opacity": "0.18" }));
@@ -164,7 +164,7 @@ export function initEntryPortal({ posts = [] } = {}) {
   guideGroup.appendChild(crossV);
 
   const CARDINALS = [
-    { txt: "N · 00°", dx: 0, dy: -214, anchor: "middle" },
+    { txt: "N · 00°", dx: 0, dy: -112, anchor: "middle" },
     { txt: "E · 90°", dx: 316, dy: 4, anchor: "start" },
     { txt: "S · 180°", dx: 0, dy: 222, anchor: "middle" },
     { txt: "W · 270°", dx: -316, dy: 4, anchor: "end" }
@@ -293,7 +293,7 @@ export function initEntryPortal({ posts = [] } = {}) {
     const w = window.innerWidth;
     const h = window.innerHeight;
     const cx = w * 0.5;
-    const cy = h * 0.3;
+    const cy = h * 0.205;
 
     crossH.setAttribute("x1", "0");
     crossH.setAttribute("y1", cy.toFixed(1));

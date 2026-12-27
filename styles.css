@@ -3195,7 +3195,7 @@ html.portal-pending body {
 .portal-stage {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 30%;
+  transform-origin: 50% 20.5%;
   will-change: transform;
 }
 
@@ -3206,8 +3206,8 @@ html.portal-pending body {
     linear-gradient(color-mix(in srgb, var(--theme-blue) 10%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in srgb, var(--theme-blue) 10%, transparent) 1px, transparent 1px);
   background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(at 50% 30%, #000 18%, transparent 86%);
-  mask-image: radial-gradient(at 50% 30%, #000 18%, transparent 86%);
+  -webkit-mask-image: radial-gradient(at 50% 20.5%, #000 18%, transparent 86%);
+  mask-image: radial-gradient(at 50% 20.5%, #000 18%, transparent 86%);
 }
 
 .portal-orbit-svg,
@@ -3226,7 +3226,7 @@ html.portal-pending body {
 .portal-warp-bloom {
   position: absolute;
   left: 50%;
-  top: 30%;
+  top: 20.5%;
   width: 560px;
   height: 560px;
   transform: translate(-50%, -50%) scale(0.6);
@@ -3237,11 +3237,11 @@ html.portal-pending body {
   z-index: 14;
 }
 
-/* Crisp, Zero-Blur Title Lockup at exact 50% 30% focal point (matching ABOUT / 孤星) */
+/* Crisp, Zero-Blur Title Lockup at exact 50% 20.5% upper-fifth focal point */
 .portal-title-lockup {
   position: absolute;
   left: 50%;
-  top: 30%;
+  top: 20.5%;
   transform: translate(-50%, -50%);
   z-index: 18;
   text-align: center;
@@ -3258,10 +3258,10 @@ html.portal-pending body {
 
 .portal-watermark-bg {
   font-family: var(--font-display);
-  font-size: clamp(3.8rem, 8.8vw, 7.2rem);
+  font-size: clamp(3.4rem, 7.2vw, 6.2rem);
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-indent: 0.16em;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
   color: rgba(20, 43, 66, 0.075);
   line-height: 1;
   white-space: nowrap;
@@ -3284,9 +3284,9 @@ html.portal-pending body {
 /* Top-Left Anchored Translucent Archival Observatory Card */
 .portal-lower-band {
   position: absolute;
-  top: 24px;
-  left: 26px;
-  width: 312px;
+  top: 22px;
+  left: 24px;
+  width: 294px;
   max-width: calc(100vw - 32px);
   z-index: 18;
   pointer-events: none;

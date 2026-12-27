@@ -72,9 +72,8 @@ export function initEntryPortal({ posts = [] } = {}) {
       <div class="portal-main-title">星屿邮局</div>
     </div>
 
-    <!-- 极简半透明档案馆信息条 -->
+    <!-- 左上角极简半透明档案馆信息卡 -->
     <div class="portal-lower-band" id="portal-lower-band">
-      <div class="portal-band-rule" aria-hidden="true"></div>
       <div class="portal-station-strip">
         <div class="strip-col strip-identity">
           <img src="./assets/avatar.jpg" alt="${SITE_CONFIG.author}" class="strip-avatar" />

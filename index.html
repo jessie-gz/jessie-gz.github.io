@@ -14,6 +14,14 @@
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      if (!p.get("category") && !p.get("page") && (!sessionStorage.getItem("star_portal_entered") || p.get("portal") === "1")) {
+        document.documentElement.classList.add("portal-pending");
+      }
+    })();
+  </script>
 </head>
 <body class="is-home">
   <!-- 首页顶部水墨纸媒跨页风 Hero（分类频段页自动隐藏） -->
@@ -48,6 +56,7 @@
     import { SITE_CONFIG, getCategoryById } from "./data.js";
     import { loadPosts } from "./posts-loader.js";
     import { mountChrome } from "./layout.js";
+    import { initEntryPortal } from "./entry-portal.js";
 
     const params = new URLSearchParams(window.location.search);
     const activeCatId = params.get("category");
@@ -68,6 +77,7 @@
       : SITE_CONFIG.siteTitle;
 
     const POSTS = await loadPosts();
+    initEntryPortal({ posts: POSTS });
     mountChrome({ activePage: activeCategory ? "category" : "home", posts: POSTS });
 
     // 1. 仅首页渲染「方案 B · 水墨纸媒跨页风」头条 Hero

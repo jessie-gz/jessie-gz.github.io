@@ -120,10 +120,14 @@ export function mountChrome({ activePage = "home", posts = null, articleTitle = 
           <span class="footer-sep">·</span>
           <span>ALL RIGHTS RESERVED</span>
         </div>
-        <a href="./rss.xml" target="_blank" rel="noopener" class="footer-rss-signal">
-          <span class="rss-dot" aria-hidden="true"></span>
-          <span>RSS SIGNAL</span>
-        </a>
+        <div class="footer-right-links">
+          <a href="./index.html?portal=1" class="footer-portal-replay" title="重温星轨入场页">✦ 重温星轨</a>
+          <span class="footer-sep">·</span>
+          <a href="./rss.xml" target="_blank" rel="noopener" class="footer-rss-signal">
+            <span class="rss-dot" aria-hidden="true"></span>
+            <span>RSS SIGNAL</span>
+          </a>
+        </div>
       </div>
     </div>
   `;

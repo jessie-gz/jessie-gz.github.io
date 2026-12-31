@@ -159,7 +159,7 @@
       ticketGrid.innerHTML = `
         <div class="empty-category-box">
           <h3>「${activeCategory ? activeCategory.name : "星屿邮局"}」静候第一封来信</h3>
-          <p>在 posts/ 文件夹新增一篇 category 为 ${activeCategory ? activeCategory.id : "agent"} 的 .md 文件即可自动展示。</p>
+          <p>在 posts/ 文件夹新增一篇 category 为 ${activeCategory ? activeCategory.id : "whispers"} 的 .md 文件即可自动展示。</p>
           <a href="./index.html" class="view-all-btn">返回全部信札</a>
         </div>
       `;
@@ -204,8 +204,8 @@
       const placeholderHtml = isFreshLaunch && currentPage === 1 ? `
         <div class="ticket-placeholder" aria-label="下一封信札正在撰稿中">
           <span class="placeholder-stamp">DISPATCH NO.002 · 正在撰稿中</span>
-          <h3 class="placeholder-title">Agent 学习笔记 · 今晚起笔</h3>
-          <p class="placeholder-desc">在 posts/ 目录下新建任意 .md 笔记并提交，此占位票根将自动隐藏并展示你的新信札。</p>
+          <h3 class="placeholder-title">新的信笺 · 正在撰稿中</h3>
+          <p class="placeholder-desc">在 posts/ 目录下新建任意 .md 随笔、旅途感悟或学习记录并提交，此占位票根将自动隐藏并展示你的新信札。</p>
           <span class="placeholder-meta">NEXT SIGNAL · COMING SOON</span>
         </div>
       ` : "";

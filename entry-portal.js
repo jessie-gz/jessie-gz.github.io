@@ -7,10 +7,10 @@ import { SITE_CONFIG } from "./data.js";
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const ORBITS = [
-  { id: "ep1", rf: 0.32, color: "#ff6f61", size: 6.0, speed: 0.17,  dir:  1, angle: -0.62, baseTail: 34, label: "AGENT" },
-  { id: "ep2", rf: 0.46, color: "#3ba69e", size: 7.5, speed: 0.12,  dir: -1, angle:  0.48, baseTail: 30, label: "SYSTEM" },
-  { id: "ep3", rf: 0.60, color: "#1e3a8a", size: 9.0, speed: 0.084, dir:  1, angle:  2.32, baseTail: 26, label: "PAPERS" },
-  { id: "ep4", rf: 0.74, color: "#b23a3a", size: 7.5, speed: 0.060, dir:  1, angle: -2.18, baseTail: 24, label: "NIGHT" },
+  { id: "ep1", rf: 0.32, color: "#ff6f61", size: 6.0, speed: 0.17,  dir:  1, angle: -0.62, baseTail: 34, label: "WHISPERS" },
+  { id: "ep2", rf: 0.46, color: "#3ba69e", size: 7.5, speed: 0.12,  dir: -1, angle:  0.48, baseTail: 30, label: "RESONANCE" },
+  { id: "ep3", rf: 0.60, color: "#1e3a8a", size: 9.0, speed: 0.084, dir:  1, angle:  2.32, baseTail: 26, label: "FRAGMENTS" },
+  { id: "ep4", rf: 0.74, color: "#b23a3a", size: 7.5, speed: 0.060, dir:  1, angle: -2.18, baseTail: 24, label: "DRAFTS" },
   { id: "ep5", rf: 0.87, color: "#142b42", size: 8.5, speed: 0.044, dir: -1, angle:  0.92, baseTail: 22, label: "" },
   { id: "ep6", rf: 1.00, color: "#3b6998", size: 9.5, speed: 0.034, dir:  1, angle: -0.22, baseTail: 20, label: "" }
 ];

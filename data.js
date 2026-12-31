@@ -55,10 +55,10 @@ export const SITE_CONFIG = {
   footerTagline: "END OF TRANSMISSION",
   copyright: "© 2026 Jessie BLOG. 星屿邮局",
   categories: [
-    { id: "agent", name: "Agent 笔记", en: "AGENT NOTES", enWatermark: "AGENT", color: "#142b42", desc: "AI Agent 核心原理、提示词工程、记忆与工具调用笔记" },
-    { id: "arch", name: "系统与实践", en: "SYSTEMS & LAB", enWatermark: "SYSTEM", color: "#2c6e6a", desc: "工作流编排、多智能体协同与动手实验复盘" },
-    { id: "paper", name: "论文精读", en: "PAPER READING", enWatermark: "PAPERS", color: "#b56576", desc: "前沿论文拆解、关键方法提炼与复现思考" },
-    { id: "night", name: "夜行随笔", en: "NIGHT NOTES", enWatermark: "NIGHT", color: "#8c7a6b", desc: "深夜复盘、开站手记与安静下来的思考" }
+    { id: "whispers", name: "呓语", en: "WHISPERS", enWatermark: "WHISPERS", color: "#142b42", desc: "生活随笔、深夜杂谈与慢下来的思绪" },
+    { id: "resonance", name: "共鸣", en: "RESONANCE", enWatermark: "RESONANCE", color: "#2c6e6a", desc: "旅途风物、书影音记与打动心弦的共鸣" },
+    { id: "fragments", name: "片言", en: "FRAGMENTS", enWatermark: "FRAGMENTS", color: "#b56576", desc: "只言片语、奇思妙想与吉光片羽的短记" },
+    { id: "drafts", name: "手稿", en: "DRAFTS", enWatermark: "DRAFTS", color: "#8c7a6b", desc: "学习记录、读书笔记与折腾实践的手稿" }
   ],
   about: {
     title: "关于星屿邮局",
@@ -168,7 +168,14 @@ export const POSTS = [
 ];
 
 export function getCategoryById(id) {
-  return SITE_CONFIG.categories.find((c) => c.id === id) || SITE_CONFIG.categories[0];
+  const aliases = {
+    night: "whispers",
+    agent: "drafts",
+    arch: "drafts",
+    paper: "resonance"
+  };
+  const resolved = aliases[id] || id;
+  return SITE_CONFIG.categories.find((c) => c.id === resolved) || SITE_CONFIG.categories[0];
 }
 
 export function getPostBySlug(slug) {

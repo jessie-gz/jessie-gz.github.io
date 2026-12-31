@@ -39,7 +39,7 @@ def agent_loop(goal):
 ```
 ```
 
-- `category` 可选频段：`agent`（Agent 笔记）、`arch`（系统与实践）、`paper`（论文精读）、`night`（夜行随笔）
+- `category` 可选频段：`whispers`（呓语）、`resonance`（共鸣）、`fragments`（片言）、`drafts`（手稿）
 - `cover` 可选：填写 `./assets/xxx.jpg`，或直接删掉这一行（会自动生成匹配的深空几何封面图）
 - 正文里的 `##` 与 `###` 标题会自动生成右侧悬浮的 **📍 目录 · ROUTE** 航线目录
 

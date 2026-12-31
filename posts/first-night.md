@@ -2,13 +2,13 @@
 title: 夜行手记 · 第一夜
 dispatch: "001"
 date: 2026-12-26
-category: night
-excerpt: 点亮星屿邮局的第一盏灯，从今晚开始系统记录我的 Agent 学习笔记
+category: whispers
+excerpt: 点亮星屿邮局的第一盏灯，从今晚开始慢慢写下随笔、旅途感悟与学习记录
 cover: ./assets/bg-xingfeng.jpg
 tags:
   - 开站手记
-  - AI Agent
-  - 夜行随笔
+  - 随笔
+  - 呓语
 ---
 
 ## 点亮第一盏灯
@@ -19,28 +19,17 @@ tags:
 
 > A longer road, a quieter self. 路还很长，先让自己静下来，把第一步走稳。
 
-## 为什么从 Agent 学习笔记开始
+## 这座邮局的四个频段
 
-AI Agent 正在把大语言模型从「对话窗口」推向真正能思考、规划、调用工具与协作的智能体系统。与其零散地收藏几十篇推文却转眼遗忘，不如用输出倒逼输入，把每一晚学到的核心概念与动手实验都整理成可回溯的信札。
+接下来我会沿着四个频段，慢慢收纳生活与学习里值得留存的时刻：
 
-接下来我会围绕四个频段持续更新：
-
-- **Agent 笔记**：拆解 ReAct、Function Calling、Memory、Planning 与上下文工程
-- **系统与实践**：记录工作流编排、多智能体协同与真实代码实验
-- **论文精读**：提炼经典与前沿论文的核心思想与架构权衡
-- **夜行随笔**：安放学习之余的阶段性复盘与深夜思绪
+- **呓语**：生活随笔、深夜杂谈与慢下来的思绪
+- **共鸣**：旅途风物、书影音记与打动心弦的瞬间
+- **片言**：只言片语、奇思妙想与吉光片羽的短记
+- **手稿**：学习记录、读书笔记与折腾实践的整理
 
 ## 今晚的起点
 
-一个最简的 Agent 执行循环，其实和人持续学习的节奏非常相似——观察、思考、行动、再从反馈中修正方向：
+无论是一段刚走过的旅程、一本翻完的书，还是一次安静折腾出来的小实验，都值得被认真编号、盖上邮戳，封存成属于自己的时间切片。
 
-```python
-# First night · Agent 最小闭环备忘
-while not goal_reached:
-    thought = think(observation, memory)
-    action = choose_tool(thought)
-    observation = execute(action)
-    memory.record(thought, action, observation)
-```
-
-邮局已经就绪，印章已经沾好朱红。今晚，从 `posts/` 里的下一篇 `.md` Agent 学习笔记正式起笔。
+邮局已经就绪，印章已经沾好朱红。今晚，从 `posts/` 里的下一封 `.md` 来信正式起笔。

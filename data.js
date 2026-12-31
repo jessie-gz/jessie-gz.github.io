@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
   brandDot: ".",
   brandSubtitle: "星屿邮局",
   author: "Jessie",
-  authorRole: "AI Agent 学习者 · 思考者 · 星屿邮局主理人",
+  authorRole: "写信人 · 随笔、旅途感悟与学习记录",
   motto: "我要当长发文艺b",
   description: "我要当长发文艺b",
   siteTitle: "Jessie BLOG. · 星屿邮局",
@@ -62,15 +62,15 @@ export const SITE_CONFIG = {
   ],
   about: {
     title: "关于星屿邮局",
-    subtitle: "记录 AI Agent 学习轨迹与深夜思考的安静驿站",
+    subtitle: "安放生活随笔、旅途感悟与学习记录的安静驿站",
     paragraphs: [
-      "你好，我是 Jessie，欢迎来到我的个人站点「星屿邮局」。",
-      "这里主要用来系统沉淀我的 AI Agent 学习笔记——从 ReAct、Tool Use、Memory、Planning 到多智能体协同与工程实践，也留出一处频段安放深夜的随笔与阶段性复盘。",
-      "我希望每一篇笔记都像一封被认真写好、盖上邮戳寄出的信笺：有清晰的航线目录，有可复现的代码片段，也有足够安静的留白，陪伴自己一步步把知识连成网络。"
+      "你好，我是 Jessie，欢迎来到我的个人小站「星屿邮局」。",
+      "这里慢慢收纳着我的生活随笔、旅途中的风物与感悟，以及一路折腾和学习的点滴记录。",
+      "我希望每一篇文章都像一封被认真写好、盖上邮戳寄出的信笺，有温润的纸墨触感，也有足够安静的留白，留住此刻真实的念头。"
     ],
     colophon: [
-      { label: "主理人", value: "Jessie · AI Agent 学习与实践记录中" },
-      { label: "视觉美学", value: "温润档案米白 (#F2EFE9) × 墨韵书卷排版 × 邮驿票根卡片" },
+      { label: "写信人", value: "Jessie · 随笔、旅途与学习记录" },
+      { label: "视觉美学", value: "温润档案米白 (#F2EFE9) × 汇文明朝与京华老宋 × 邮驿票根卡片" },
       { label: "技术架构", value: "纯静态 HTML / CSS / ES Modules，零构建门槛，直连 GitHub Pages" }
     ],
     links: [
